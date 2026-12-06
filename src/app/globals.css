@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+:root {
+  /* Default: Dark-first architectural obsidian & Ghanaian gold */
+  --bg: #0b0c0e;
+  --surface: #121418;
+  --surface-elevated: #191c22;
+  --fg: #f4f1ea;
+  --fg-muted: #a1a6b0;
+  --border: #262a33;
+  --border-strong: #3c4250;
+
+  /* Single strong accent: Ghanaian warm gold */
+  --accent: #e2a83b;
+  --accent-hover: #ecc066;
+  --accent-ink: #110e07;
+  --accent-text: #e2a83b;
+  --accent-subtle: rgba(226, 168, 59, 0.13);
+
+  /* Spacing & layout tokens */
+  --space-section: clamp(3.5rem, 7vw, 6.5rem);
+  --space-block: 2rem;
+  --space-gutter: clamp(1rem, 3vw, 2rem);
+  --container-max: 72rem;
+  --container-narrow: 48rem;
+
+  /* Radius tokens */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-pill: 9999px;
+
+  /* Motion tokens */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 260ms;
+  --duration-slow: 480ms;
+
+  color-scheme: dark;
+  accent-color: var(--accent);
+}
+
+:root[data-theme="light"],
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  --bg: #fbf9f4;
+  --surface: #f2ede2;
+  --surface-elevated: #ffffff;
+  --fg: #141619;
+  --fg-muted: #525761;
+  --border: #ddd6c7;
+  --border-strong: #8d8575;
+
+  --accent: #d99b26;
+  --accent-hover: #c58918;
+  --accent-ink: #141108;
+  --accent-text: #8f5e06;
+  --accent-subtle: rgba(180, 122, 14, 0.12);
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-foreground: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-accent-subtle: var(--accent-subtle);
+
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-pill: var(--radius-pill);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  text-align: start;
+}
+
+/* Visually hidden utility (remains accessible; reveals on focus for skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+:where(
+  a:any-link,
+  button,
+  summary,
+  input,
+  select,
+  textarea,
+  [tabindex]
+):focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+/* Subtle architectural surface rule */
+.surface-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+}
+
+/* Responsive single-DOM navigation (collapsed popover -> wide inline row) */
+.header-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.site-header.is-measuring * {
+  transition: none !important;
+}
+
+.site-header .menu-button {
+  anchor-name: --menu-button;
+}
+
+.site-header .site-menu {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.5rem;
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(85dvw, 20rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 5.5rem);
+  margin-block-start: 0.5rem;
+  overflow: auto;
+}
+
+@supports not selector(:popover-open) {
+  .site-header:not(.is-wide) .site-menu:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.site-header:not(.is-wide) .site-menu:is(:popover-open, .\:popover-open) {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header:not(.is-wide) .site-menu {
+    opacity: 0;
+    translate: 0 -0.35rem;
+    transition:
+      opacity var(--duration-fast) var(--ease-out-expo),
+      translate var(--duration-fast) var(--ease-out-expo),
+      display var(--duration-fast) var(--ease-out-expo),
+      overlay var(--duration-fast) var(--ease-out-expo);
+    transition-behavior: allow-discrete;
+  }
+
+  .site-header:not(.is-wide) .site-menu:is(:popover-open, .\:popover-open) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .site-header:not(.is-wide) .site-menu:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      translate: 0 -0.35rem;
+    }
+  }
+}
+
+.site-header.is-wide .menu-button {
+  display: none;
+}
+
+.site-header.is-wide .site-menu {
+  position: static;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-header.is-wide .site-menu::backdrop {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .site-nav [aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  :where(a:any-link, button, summary, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+}
+
+/* Native <dialog> lightbox: scroll containment & smooth entry */
+dialog.lightbox-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.lightbox-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(6 7 9 / 0.8);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.lightbox-dialog[open] {
+    opacity: 1;
+    transition: opacity var(--duration-fast) var(--ease-out-expo);
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
