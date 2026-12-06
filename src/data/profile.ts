@@ -1,5 +1,5 @@
 export interface SocialLink {
-  platform: "GitHub" | "LinkedIn" | "Instagram";
+  platform: "GitHub" | "LinkedIn";
   label: string;
   href: string;
 }
@@ -25,16 +25,16 @@ export interface EducationItem {
 export interface ProfileData {
   name: string;
   initials: string;
+  portrait: string;
   title: string;
   valueProposition: string;
   bio: string;
   location: string;
   email: string;
   cvUrl: string | null;
-  cvTodoNote: string;
+  cvUnavailableNote: string;
   github: string;
   linkedin: string;
-  instagram: string;
   socials: SocialLink[];
   highlights: HighlightMetric[];
   aboutStory: {
@@ -50,17 +50,17 @@ export interface ProfileData {
 export const profile: ProfileData = {
   name: "Christian Anietie Sarpong",
   initials: "CAS",
+  portrait: "/images/profile/portrait.jpg",
   title: "Software Engineer & IT Professional",
   valueProposition:
-    "Building full-stack web platforms, resilient fintech backends, and reliable IT infrastructure from Accra.",
-  bio: "I am a Software Engineer and IT Professional based in Accra, Ghana, with three years of experience spanning full-stack web and mobile development, backend systems, and hands-on IT support. During my National Service at the Ministry of Foreign Affairs and Regional Integration, I designed, built, and deployed 72 websites for Ghanaian missions and embassies while managing Active Directory, servers, and internal tools. I have also delivered contract and freelance fintech and e-commerce products—from NestJS remittance engines and Convex backends to React Native mobile apps—while using modern AI coding tools to ship reliable software efficiently.",
+    "Building full-stack web platforms, fintech backends, and reliable IT systems in Accra.",
+  bio: "I am a Software Engineer and IT Professional based in Accra, Ghana, with three years of experience spanning full-stack web and mobile development, backend systems, and hands-on IT support. During my National Service at the Ministry of Foreign Affairs and Regional Integration, I designed, built, and deployed 72 websites for Ghanaian missions and embassies while managing Active Directory, servers, and internal tools. I have also worked on contract and freelance fintech and e-commerce projects, including a NestJS remittance backend, a Convex commerce backend, and a React Native savings app. I use AI coding tools to work efficiently on technical projects.",
   location: "Accra, Ghana",
   email: "christiananietie10@gmail.com",
   cvUrl: "/cv",
-  cvTodoNote: "Download the public CV as a PDF.",
+  cvUnavailableNote: "The CV is not available for download right now.",
   github: "https://github.com/chrisarpong",
   linkedin: "https://www.linkedin.com/in/christian-sarpong-5751a626b/",
-  instagram: "https://www.instagram.com/sar_pong0/",
   socials: [
     {
       platform: "GitHub",
@@ -71,11 +71,6 @@ export const profile: ProfileData = {
       platform: "LinkedIn",
       label: "LinkedIn",
       href: "https://www.linkedin.com/in/christian-sarpong-5751a626b/",
-    },
-    {
-      platform: "Instagram",
-      label: "Instagram",
-      href: "https://www.instagram.com/sar_pong0/",
     },
   ],
   highlights: [
@@ -92,10 +87,10 @@ export const profile: ProfileData = {
         "Spanning full-stack web, mobile apps, servers, and Active Directory.",
     },
     {
-      value: "3 Products",
+      value: "3 Projects",
       label: "Fintech, Mobile & Commerce",
       detail:
-        "Shipped FactoPay remittance, PledgePay mobile savings, and Gabby Newluk.",
+        "FactoPay remittance, PledgePay mobile savings, and Gabby Newluk.",
     },
   ],
   aboutStory: {

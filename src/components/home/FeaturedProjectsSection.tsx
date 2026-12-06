@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ProjectCardMedia } from "@/components/projects/ProjectCardMedia";
 import { Reveal } from "@/components/motion/Reveal";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -41,6 +42,7 @@ export function FeaturedProjectsSection() {
                 className="group flex h-full flex-col justify-between transition-[transform,border-color,background-color] duration-200 hover:-translate-y-1 motion-reduce:hover:translate-y-0"
               >
                 <div>
+                  <ProjectCardMedia project={project} />
                   <CardHeader>
                     <p className="font-mono text-xs text-accent-text">
                       {project.period}
@@ -60,7 +62,22 @@ export function FeaturedProjectsSection() {
                   </CardContent>
                 </div>
 
-                <CardFooter>
+                <CardFooter className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap gap-2">
+                    {project.links.map((projectLink) =>
+                      projectLink.href ? (
+                        <Button
+                          external={projectLink.href.startsWith("http")}
+                          href={projectLink.href}
+                          key={projectLink.label}
+                          size="sm"
+                          variant="secondary"
+                        >
+                          {projectLink.label} <span aria-hidden="true">↗</span>
+                        </Button>
+                      ) : null
+                    )}
+                  </div>
                   <Link
                     href={`/projects/${project.slug}`}
                     className="inline-flex min-h-10 items-center gap-2 font-mono text-xs font-medium uppercase tracking-wider text-accent-text transition-colors hover:text-foreground"

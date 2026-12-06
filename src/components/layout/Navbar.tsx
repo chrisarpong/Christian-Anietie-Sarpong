@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef } from "react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -139,13 +140,16 @@ export function Navbar() {
       >
         <Link
           href="/"
+          aria-label={profile.name}
           className="inline-flex min-h-10 items-center gap-2.5 font-display text-base font-bold tracking-tight text-foreground transition-colors hover:text-accent-text"
         >
-          <span
-            aria-hidden="true"
-            className="inline-block size-2 rounded-full bg-accent"
+          <Image
+            src={profile.portrait}
+            alt=""
+            width={40}
+            height={40}
+            className="size-9 rounded-full border border-accent object-cover object-center"
           />
-          <span>{profile.initials}</span>
         </Link>
 
         <div className="flex items-center gap-3">

@@ -64,6 +64,12 @@
   color-scheme: dark;
 }
 
+@media (max-width: 639px) {
+  :root {
+    --space-section: 3.25rem;
+  }
+}
+
 @theme inline {
   --color-background: var(--bg);
   --color-surface: var(--surface);

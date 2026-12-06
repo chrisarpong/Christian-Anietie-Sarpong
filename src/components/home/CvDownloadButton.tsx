@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/Button";
 interface CvDownloadButtonProps {
   cvUrl: string | null;
   label: string;
-  todoNote: string;
+  unavailableNote: string;
 }
 
 export function CvDownloadButton({
   cvUrl,
   label,
-  todoNote,
+  unavailableNote,
 }: CvDownloadButtonProps) {
   const [showNotice, setShowNotice] = useState(false);
 
@@ -37,7 +37,7 @@ export function CvDownloadButton({
       </Button>
       {showNotice ? (
         <p role="status" className="font-mono text-xs text-muted">
-          {todoNote}
+          {unavailableNote}
         </p>
       ) : null}
     </div>

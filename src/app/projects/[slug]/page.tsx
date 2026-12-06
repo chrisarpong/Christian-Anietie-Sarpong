@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -35,7 +37,38 @@ export async function generateMetadata({
   });
 }
 
-export default async function ProjectDetailPage({
+export default function ProjectDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<ProjectDetailFallback />}>
+      <ProjectDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+function ProjectDetailFallback() {
+  return (
+    <Container className="space-y-8 py-[var(--space-section)]">
+      <div
+        aria-hidden="true"
+        className="animate-pulse space-y-8 motion-reduce:animate-none"
+      >
+        <div className="h-10 w-40 rounded-[var(--radius-md)] bg-surface-elevated" />
+        <div className="aspect-[16/7] rounded-[var(--radius-lg)] bg-surface-elevated" />
+        <div className="space-y-5 rounded-[var(--radius-lg)] border border-border bg-surface p-6 sm:p-10">
+          <div className="h-5 w-32 rounded bg-surface-elevated" />
+          <div className="h-10 max-w-2xl rounded bg-surface-elevated" />
+          <div className="h-20 max-w-3xl rounded bg-surface-elevated" />
+        </div>
+      </div>
+    </Container>
+  );
+}
+
+async function ProjectDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -50,12 +83,26 @@ export default async function ProjectDetailPage({
     siteConfig.projectsPage;
   const previousProject = projects[projectIndex - 1];
   const nextProject = projects[projectIndex + 1];
+  const coverImage = project.images.find((image) => image.src !== null);
 
   return (
     <Container as="article" className="space-y-12 py-[var(--space-section)]">
       <Button href="/projects" variant="ghost" size="sm">
         <span aria-hidden="true">←</span> {backToProjectsLabel}
       </Button>
+
+      {coverImage?.src ? (
+        <div className="relative aspect-[16/7] overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface">
+          <Image
+            alt={coverImage.alt}
+            className="object-cover"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 1200px"
+            src={coverImage.src}
+          />
+        </div>
+      ) : null}
 
       <header className="relative isolate overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface px-6 py-10 sm:px-10 sm:py-14">
         <div
@@ -164,55 +211,61 @@ export default async function ProjectDetailPage({
         </section>
       )}
 
-      <section
-        aria-labelledby="project-decisions-heading"
-        className="space-y-5"
-      >
-        <h2
-          className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
-          id="project-decisions-heading"
+      {project.keyDecisions?.length ? (
+        <section
+          aria-labelledby="project-decisions-heading"
+          className="space-y-5"
         >
-          {sections.keyDecisions}
-        </h2>
-        <div className="grid gap-4 md:grid-cols-2">
-          {project.keyDecisions.map((decision, index) => (
-            <Card as="article" key={decision.decision}>
+          <h2
+            className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
+            id="project-decisions-heading"
+          >
+            {sections.keyDecisions}
+          </h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {project.keyDecisions.map((decision, index) => (
+              <Card as="article" key={decision.decision}>
+                <CardHeader>
+                  <p className="font-mono text-xs uppercase tracking-wider text-accent-text">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <CardTitle as="h3" className="pt-1">
+                    {decision.decision}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="text-sm leading-relaxed text-muted">
+                  <span className="font-semibold text-foreground">
+                    {sections.tradeOffLabel}:{" "}
+                  </span>
+                  {decision.tradeOff}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <div
+        className={`grid gap-5 ${project.challenges ? "md:grid-cols-2" : ""}`}
+      >
+        {project.challenges ? (
+          <section aria-labelledby="project-challenges-heading">
+            <Card className="h-full">
               <CardHeader>
-                <p className="font-mono text-xs uppercase tracking-wider text-accent-text">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <CardTitle as="h3" className="pt-1">
-                  {decision.decision}
+                <CardTitle
+                  as="h2"
+                  className="text-xl"
+                  id="project-challenges-heading"
+                >
+                  {sections.challenges}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="text-sm leading-relaxed text-muted">
-                <span className="font-semibold text-foreground">
-                  {sections.tradeOffLabel}:{" "}
-                </span>
-                {decision.tradeOff}
+              <CardContent className="text-sm leading-relaxed text-muted sm:text-base">
+                {project.challenges}
               </CardContent>
             </Card>
-          ))}
-        </div>
-      </section>
-
-      <div className="grid gap-5 md:grid-cols-2">
-        <section aria-labelledby="project-challenges-heading">
-          <Card className="h-full">
-            <CardHeader>
-              <CardTitle
-                as="h2"
-                className="text-xl"
-                id="project-challenges-heading"
-              >
-                {sections.challenges}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="text-sm leading-relaxed text-muted sm:text-base">
-              {project.challenges}
-            </CardContent>
-          </Card>
-        </section>
+          </section>
+        ) : null}
         <section aria-labelledby="project-outcome-heading">
           <Card className="h-full">
             <CardHeader>
@@ -231,16 +284,16 @@ export default async function ProjectDetailPage({
         </section>
       </div>
 
-      <section aria-labelledby="project-links-heading" className="space-y-4">
-        <h2
-          className="font-display text-2xl font-semibold tracking-tight text-foreground"
-          id="project-links-heading"
-        >
-          {sections.links}
-        </h2>
-        <div className="flex flex-wrap gap-3">
-          {project.links.map((link) =>
-            link.href ? (
+      {project.links.length ? (
+        <section aria-labelledby="project-links-heading" className="space-y-4">
+          <h2
+            className="font-display text-2xl font-semibold tracking-tight text-foreground"
+            id="project-links-heading"
+          >
+            {sections.links}
+          </h2>
+          <div className="flex flex-wrap gap-3">
+            {project.links.map((link) => (
               <Button
                 external={link.href.startsWith("http")}
                 href={link.href}
@@ -249,20 +302,10 @@ export default async function ProjectDetailPage({
               >
                 {link.label} <span aria-hidden="true">↗</span>
               </Button>
-            ) : (
-              <div
-                className="rounded-[var(--radius-md)] border border-dashed border-border-strong px-4 py-3 text-sm text-muted"
-                key={link.label}
-              >
-                <span className="font-medium text-foreground">
-                  {link.label}:{" "}
-                </span>
-                {link.todo}
-              </div>
-            )
-          )}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section aria-labelledby="project-gallery-heading" className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-3">

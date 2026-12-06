@@ -99,13 +99,13 @@ export const designSystemContent: DesignSystemContent = {
   eyebrow: "Design System · 00",
   title: "Obsidian & Ghanaian Gold",
   description:
-    "A dark-first visual system pairing architectural charcoal surfaces and a single restrained Ghanaian gold accent with a geometric-expressive type hierarchy.",
+    "A dark-first visual system pairing charcoal surfaces and a gold accent with a geometric-expressive type hierarchy.",
   sections: {
     palette: {
       eyebrow: "01 / Color Palette",
       title: "Surface Hierarchy & Accent",
       description:
-        "Warm alabaster ink over deep obsidian surfaces with hairline structural borders. Warm gold appears exclusively for primary actions, active states, and index accents.",
+        "Warm alabaster ink over deep charcoal surfaces with thin structural borders. Warm gold highlights actions, active states, and index details.",
       swatches: [
         {
           name: "Canvas",
@@ -160,8 +160,7 @@ export const designSystemContent: DesignSystemContent = {
     typography: {
       eyebrow: "02 / Typography",
       title: "Display, Sans & Mono Pairing",
-      description:
-        "Self-hosted variable fonts loaded via next/font/local for zero layout shift and reliable offline/production builds.",
+      description: "Self-hosted variable fonts loaded with next/font/local.",
       specimens: [
         {
           role: "Display",
@@ -175,7 +174,7 @@ export const designSystemContent: DesignSystemContent = {
           family: "Plus Jakarta Sans",
           variable: "--font-sans",
           sample:
-            "Designing full-stack web platforms, domain-driven financial backends, and reliable IT infrastructure across Accra and remote teams.",
+            "Building web and mobile applications, backend systems, and providing hands-on IT support.",
           notes:
             "Clean geometric-humanist sans for comfortable long-form reading.",
         },
@@ -234,7 +233,7 @@ export const designSystemContent: DesignSystemContent = {
       eyebrow: "04 / Components",
       title: "Reusable UI Primitives",
       description:
-        "Small, accessible, keyboard-navigable building blocks ready to compose the portfolio pages.",
+        "Shared examples of buttons, badges, cards, theme controls, and reveal components used across the portfolio.",
       homeCtaLabel: "View Home Route",
       buttonsLabel: "Button Variants & Sizes",
       buttonVariants: {
@@ -282,13 +281,13 @@ export const designSystemContent: DesignSystemContent = {
         },
         {
           index: "02",
-          title: "WCAG AA+ Contrast",
-          body: "Text, borders, focus outlines, and gold indicators remain legible in both dark and light themes.",
+          title: "Theme Contrast Review",
+          body: "Review text, borders, focus outlines, and gold indicators in both theme palettes.",
         },
         {
           index: "03",
-          title: "Reduced-Motion Safe",
-          body: "Respects OS motion preferences automatically via MotionConfig and Reveal.",
+          title: "Reduced-Motion Support",
+          body: "MotionConfig and Reveal respond to the operating system motion preference.",
         },
       ],
     },
