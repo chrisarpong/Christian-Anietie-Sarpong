@@ -11,7 +11,7 @@ export function HeroSection() {
   return (
     <section className="surface-grid relative overflow-hidden border-b border-border py-[var(--space-section)]">
       <Container>
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
+        <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
           <Reveal>
             <div className="max-w-2xl space-y-6">
               <div className="flex flex-wrap items-center gap-3">
@@ -36,13 +36,13 @@ export function HeroSection() {
                 <CvDownloadButton
                   cvUrl={profile.cvUrl}
                   label={siteConfig.home.heroCtaSecondary}
-                  todoNote={profile.cvTodoNote}
+                  unavailableNote={profile.cvUnavailableNote}
                 />
               </div>
             </div>
           </Reveal>
 
-          <div className="flex justify-center lg:justify-end">
+          <div className="hidden justify-center sm:flex lg:justify-end">
             <HeroOrbitalAccent />
           </div>
         </div>

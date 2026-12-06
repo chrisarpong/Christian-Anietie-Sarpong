@@ -30,9 +30,12 @@ export function ArchitectureDiagram({ diagram, id }: ArchitectureDiagramProps) {
   const height = 216;
   const width = Math.max(
     900,
-    diagram.steps.length * nodeWidth + (diagram.steps.length - 1) * gap + 40,
+    diagram.steps.length * nodeWidth + (diagram.steps.length - 1) * gap + 40
   );
-  const startX = (width - (diagram.steps.length * nodeWidth + (diagram.steps.length - 1) * gap)) / 2;
+  const startX =
+    (width -
+      (diagram.steps.length * nodeWidth + (diagram.steps.length - 1) * gap)) /
+    2;
 
   return (
     <div className="overflow-x-auto rounded-[var(--radius-md)] border border-border bg-background/60 p-3 sm:p-5">
@@ -44,7 +47,9 @@ export function ArchitectureDiagram({ diagram, id }: ArchitectureDiagramProps) {
       >
         <title id={`${id}-diagram-title`}>{diagram.title}</title>
         <desc id={`${id}-diagram-description`}>
-          {diagram.steps.map((step) => `${step.title}: ${step.detail}`).join(". ")}
+          {diagram.steps
+            .map((step) => `${step.title}: ${step.detail}`)
+            .join(". ")}
         </desc>
         <defs>
           <marker

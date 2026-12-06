@@ -12,20 +12,24 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The contact form can be developed without Resend configured; submitting it will return a configuration error until `RESEND_API_KEY` is set.
+Open [http://localhost:3000](http://localhost:3000). Contact submissions require both Resend and Upstash Redis credentials. Without the rate-limit service configured, the endpoint fails closed and does not send messages.
 
 ### Environment variables
 
-| Variable | Required | Purpose |
-|---|---:|---|
-| `RESEND_API_KEY` | For contact delivery | Server-side Resend API key. Keep it private; do not add a `NEXT_PUBLIC_` prefix. |
-| `CONTACT_TO_EMAIL` | No | Contact form destination. Defaults to the email in `src/data/profile.ts`. |
-| `CONTACT_FROM_EMAIL` | No | Sender override. For production, use a sender address on a domain verified in Resend. If unset, the app uses Resend's onboarding sender. |
-| `NEXT_PUBLIC_SITE_URL` | No | Public origin for canonical metadata, `sitemap.xml`, and `robots.txt`. Set this to the production origin (for example, `https://your-domain.example`). On Vercel, the app falls back to Vercel's project URL variables. |
+| Variable                   |             Required | Purpose                                                                                                                                                                                                                 |
+| -------------------------- | -------------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`           | For contact delivery | Server-side Resend API key. Keep it private; do not add a `NEXT_PUBLIC_` prefix.                                                                                                                                        |
+| `UPSTASH_REDIS_REST_URL`   | For contact delivery | Upstash Redis REST URL used by the distributed contact form rate limiter.                                                                                                                                               |
+| `UPSTASH_REDIS_REST_TOKEN` | For contact delivery | Private Upstash Redis REST token.                                                                                                                                                                                       |
+| `CONTACT_TO_EMAIL`         |                   No | Contact form destination. Defaults to the email in `src/data/profile.ts`.                                                                                                                                               |
+| `CONTACT_FROM_EMAIL`       |                   No | Sender override. For production, use a sender address on a domain verified in Resend. If unset, the app uses Resend's onboarding sender.                                                                                |
+| `NEXT_PUBLIC_SITE_URL`     |                   No | Public origin for canonical metadata, `sitemap.xml`, and `robots.txt`. Set this to the production origin (for example, `https://your-domain.example`). On Vercel, the app falls back to Vercel's project URL variables. |
 
 Set local values in `.env.local`, which is ignored by Git. In Vercel, add production values under **Project Settings → Environment Variables**. Add separate Preview values only if preview deployments need live contact delivery. Vercel applies environment changes to new deployments, not existing ones. See [Vercel environment variables](https://vercel.com/docs/environment-variables).
 
 For production email, create a Resend API key with sending access, verify a sending domain, and set `CONTACT_FROM_EMAIL` to an address on that domain. See [Resend API key permissions](https://resend.com/changelog/new-api-key-permissions) and [Resend's Next.js integration](https://resend.com/nextjs).
+
+The contact endpoint allows five submissions per IP in a sliding ten-minute window. It uses Upstash Redis so the limit is shared across serverless instances. Configure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` locally and in Vercel; when they are missing or Redis is unavailable, contact submissions return `503` instead of bypassing the limit.
 
 ## Project structure
 

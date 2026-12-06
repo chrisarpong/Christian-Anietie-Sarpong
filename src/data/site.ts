@@ -157,7 +157,7 @@ export const siteConfig: SiteConfig = {
     featuredProjectsEyebrow: "01 / Selected Work",
     featuredProjectsTitle: "Featured Projects",
     featuredProjectsDescription:
-      "Production platforms spanning fintech remittance, mobile savings, and bespoke e-commerce.",
+      "Selected work spanning fintech remittance, mobile savings, and bespoke e-commerce.",
     viewAllProjectsLabel: "View all projects",
     readCaseStudyLabel: "Read case study",
     experienceEyebrow: "02 / Experience",
@@ -190,7 +190,7 @@ export const siteConfig: SiteConfig = {
     nextImageLabel: "Next",
     missingImageLabel: "Screenshot needed",
     lightboxLabel: "Project screenshot viewer",
-    missingImageNoticePrefix: "TODO: Supply asset at",
+    missingImageNoticePrefix: "Image file to add:",
     sections: {
       summary: "Summary",
       problem: "Problem",
@@ -258,7 +258,7 @@ export const siteConfig: SiteConfig = {
       eyebrow: "Projects",
       title: "Selected Projects & Systems",
       description:
-        "Production platforms and engineering case studies across web, mobile, and infrastructure.",
+        "Selected projects and engineering case studies across web, mobile, and infrastructure.",
       placeholderNote: "",
     },
     projectDetail: {
@@ -276,8 +276,7 @@ export const siteConfig: SiteConfig = {
     contact: {
       eyebrow: "Contact",
       title: "Start a Conversation",
-      description:
-        "Send a message or connect via email, GitHub, LinkedIn, or Instagram.",
+      description: "Send a message or connect via email, GitHub, or LinkedIn.",
       placeholderNote: "",
     },
   },
