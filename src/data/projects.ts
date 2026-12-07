@@ -12,6 +12,13 @@ export interface ProjectImage {
   caption: string;
 }
 
+export interface ProjectDeviceShowcase {
+  desktopImage: string;
+  desktopAlt: string;
+  mobileImage: string;
+  mobileAlt: string;
+}
+
 export interface ProjectDiagram {
   title: string;
   steps: Array<{
@@ -41,6 +48,7 @@ export interface Project {
   techStack: string[];
   links: ProjectLink[];
   images: ProjectImage[];
+  deviceShowcase?: ProjectDeviceShowcase;
 }
 
 export const projectCategories: ProjectCategory[] = [
@@ -103,20 +111,52 @@ export const projects: Project[] = [
         href: "https://gabby-clothings.vercel.app/",
       },
     ],
+    deviceShowcase: {
+      desktopImage: "/images/projects/gabby-newluk-live-desktop.jpg",
+      desktopAlt:
+        "Captured desktop view of the live Gabby Newluk fashion storefront",
+      mobileImage: "/images/projects/gabby-newluk-live-mobile.jpg",
+      mobileAlt:
+        "Captured mobile view of the live Gabby Newluk fashion storefront",
+    },
     images: [
       {
-        src: null,
-        expectedPath: "/images/projects/gabby-newluk-storefront.png",
-        alt: "Illustrative fashion storefront and bespoke fitting booking concept",
-        caption:
-          "Concept artwork: storefront, ready-to-wear catalog, and fitting flow",
+        src: "/images/projects/gabby-newluk-live-desktop.jpg",
+        expectedPath: "/images/projects/gabby-newluk-live-desktop.jpg",
+        alt: "Captured desktop view of the live Gabby Newluk storefront",
+        caption: "Live website capture: desktop storefront",
+      },
+      {
+        src: "/images/projects/gabby-newluk-live-mobile.jpg",
+        expectedPath: "/images/projects/gabby-newluk-live-mobile.jpg",
+        alt: "Captured mobile view of the live Gabby Newluk storefront",
+        caption: "Live website capture: mobile storefront",
       },
       {
         src: null,
-        expectedPath: "/images/projects/gabby-newluk-admin.png",
-        alt: "Illustrative commerce operations dashboard concept",
-        caption:
-          "Concept artwork: orders, inventory, appointments, and financials",
+        expectedPath: "/images/projects/gabby-newluk-staff-login-desktop.png",
+        alt: "Screenshot needed for the Gabby Newluk staff sign-in page",
+        caption: "Staff sign-in page · desktop screenshot needed",
+      },
+      {
+        src: null,
+        expectedPath: "/images/projects/gabby-newluk-staff-login-mobile.png",
+        alt: "Screenshot needed for the Gabby Newluk staff sign-in page on mobile",
+        caption: "Staff sign-in page · mobile screenshot needed",
+      },
+      {
+        src: null,
+        expectedPath:
+          "/images/projects/gabby-newluk-admin-dashboard-desktop.png",
+        alt: "Screenshot needed for the authenticated Gabby Newluk admin dashboard",
+        caption: "Admin dashboard · desktop screenshot needed",
+      },
+      {
+        src: null,
+        expectedPath:
+          "/images/projects/gabby-newluk-admin-dashboard-mobile.png",
+        alt: "Screenshot needed for the authenticated Gabby Newluk admin dashboard on mobile",
+        caption: "Admin dashboard · mobile screenshot needed",
       },
     ],
   },
@@ -172,6 +212,12 @@ export const projects: Project[] = [
         caption:
           "Concept artwork: remittance orchestration and webhook retry flow",
       },
+      {
+        src: null,
+        expectedPath: "/images/projects/factopay-transfer-dashboard.jpg",
+        alt: "Screenshot needed for the FactoPay transfer dashboard or API output",
+        caption: "Real transfer dashboard or API output screenshot needed",
+      },
     ],
   },
   {
@@ -213,6 +259,12 @@ export const projects: Project[] = [
         alt: "Illustrative group savings contribution concept for mobile",
         caption: "Concept artwork: group contributions and balance history",
       },
+      {
+        src: null,
+        expectedPath: "/images/projects/pledgepay-app-screens.jpg",
+        alt: "Screenshots needed from the PledgePay savings application",
+        caption: "Real app screenshots of savings and contributions needed",
+      },
     ],
   },
   {
@@ -249,13 +301,32 @@ export const projects: Project[] = [
         href: "https://london.mfa.gov.gh/",
       },
     ],
+    deviceShowcase: {
+      desktopImage: "/images/projects/ministry-missions-live-desktop.jpg",
+      desktopAlt:
+        "Captured desktop view of the High Commission of Ghana in London website",
+      mobileImage: "/images/projects/ministry-missions-live-mobile.jpg",
+      mobileAlt:
+        "Captured mobile view of the High Commission of Ghana in London website",
+    },
     images: [
       {
+        src: "/images/projects/ministry-missions-live-desktop.jpg",
+        expectedPath: "/images/projects/ministry-missions-live-desktop.jpg",
+        alt: "Captured desktop view of the High Commission of Ghana in London website",
+        caption: "Live website capture: desktop mission website",
+      },
+      {
+        src: "/images/projects/ministry-missions-live-mobile.jpg",
+        expectedPath: "/images/projects/ministry-missions-live-mobile.jpg",
+        alt: "Captured mobile view of the High Commission of Ghana in London website",
+        caption: "Live website capture: mobile mission website",
+      },
+      {
         src: null,
-        expectedPath: "/images/projects/ministry-embassy-portal.png",
-        alt: "Illustrative public information website concept for Ghanaian missions",
-        caption:
-          "Concept artwork: public-facing mission and embassy web presence",
+        expectedPath: "/images/projects/ghana-missions-additional-sites.jpg",
+        alt: "Screenshots needed from additional Ghanaian mission websites",
+        caption: "Additional mission website screenshots needed",
       },
     ],
   },
@@ -282,6 +353,12 @@ export const projects: Project[] = [
         expectedPath: "/images/projects/fraud-detection-neo4j-graph.webp",
         alt: "Illustrative graph of mobile money accounts and transaction connections",
         caption: "Concept artwork: account and transaction relationship graph",
+      },
+      {
+        src: null,
+        expectedPath: "/images/projects/fraud-detection-neo4j-results.jpg",
+        alt: "Screenshot needed of the mobile money fraud detection analysis",
+        caption: "Real Neo4j query or analysis screenshot needed",
       },
     ],
   },

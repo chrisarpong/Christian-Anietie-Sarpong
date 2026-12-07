@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArchitectureDiagram } from "@/components/projects/ArchitectureDiagram";
+import { ProjectDeviceShowcase } from "@/components/projects/ProjectDeviceShowcase";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -91,13 +92,13 @@ async function ProjectDetailContent({
         <span aria-hidden="true">←</span> {backToProjectsLabel}
       </Button>
 
-      {coverImage?.src ? (
+      {coverImage?.src && !project.deviceShowcase ? (
         <div className="relative aspect-[16/7] overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface">
           <Image
             alt={coverImage.alt}
             className="object-cover"
             fill
-            priority
+            preload
             sizes="(max-width: 1024px) 100vw, 1200px"
             src={coverImage.src}
           />
@@ -141,6 +142,10 @@ async function ProjectDetailContent({
           </div>
         </div>
       </header>
+
+      {project.deviceShowcase ? (
+        <ProjectDeviceShowcase project={project} />
+      ) : null}
 
       <section aria-labelledby="project-tech-heading" className="space-y-4">
         <h2

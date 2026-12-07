@@ -70,6 +70,17 @@ export default function ContactPage() {
                       {social.label}
                     </Button>
                   ))}
+                  {profile.whatsappContacts.map((contact) => (
+                    <Button
+                      key={contact.href}
+                      href={contact.href}
+                      external
+                      variant="secondary"
+                      size="sm"
+                    >
+                      {contact.label}
+                    </Button>
+                  ))}
                 </div>
               </div>
             </CardContent>
