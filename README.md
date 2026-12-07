@@ -55,9 +55,9 @@ This project is published on the `main` branch at [chrisarpong/Christian-Anietie
 
 ## Connect the existing Vercel project
 
-The existing Vercel project `christian-anietie-sarpong` is connected to the GitHub repository above. Its current project domain is [christian-anietie-sarpong.vercel.app](https://christian-anietie-sarpong.vercel.app). Vercel deploys commits pushed to the `main` production branch.
+The existing Vercel project `christian-anietie-sarpong` is connected to the GitHub repository above. Its active public project domain is [christiananietiesarpong.vercel.app](https://christiananietiesarpong.vercel.app). Vercel deploys commits pushed to the `main` production branch.
 
-1. Set `RESEND_API_KEY` under **Project Settings → Environment Variables** for Production. It is currently unset, so the site can deploy but contact email delivery will not work until a valid key is added. Add `CONTACT_FROM_EMAIL` after the sending domain is verified in Resend. Set `CONTACT_TO_EMAIL` only if the default profile email should not receive submissions. `NEXT_PUBLIC_SITE_URL` can be set to the existing project domain.
+1. Set `RESEND_API_KEY` under **Project Settings → Environment Variables** for Production. It is currently unset, so the site can deploy but contact email delivery will not work until a valid key is added. Add `CONTACT_FROM_EMAIL` after the sending domain is verified in Resend. Set `CONTACT_TO_EMAIL` only if the default profile email should not receive submissions. `NEXT_PUBLIC_SITE_URL` can be set to the active project domain.
 2. The Git connection is set to `chrisarpong/Christian-Anietie-Sarpong`; the Production Branch is `main`. The project uses the repository root and the standard Next.js build command, `npm run build`.
 3. The existing Vercel domain remains assigned to this project. Domains are attached to the Vercel project, so the same address serves the latest production deployment: [Vercel domain assignment](https://vercel.com/docs/domains/working-with-domains).
 4. After a deployment, verify its commit and check the site, `/cv`, `/sitemap.xml`, `/robots.txt`, and contact form delivery after configuring Resend.
