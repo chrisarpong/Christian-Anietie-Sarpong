@@ -107,6 +107,18 @@ export interface SiteConfig {
     socialLabel: string;
     formTitle: string;
     formDescription: string;
+    whatsappRecipientLabel: string;
+    whatsappRecipientHint: string;
+    whatsappPreviewTitle: string;
+    whatsappOpenLabel: string;
+    whatsappMessageIntro: string;
+    whatsappMessageLabels: {
+      name: string;
+      email: string;
+      subject: string;
+      message: string;
+    };
+    whatsappSendHint: string;
     fields: {
       nameLabel: string;
       nameHint: string;
@@ -116,12 +128,9 @@ export interface SiteConfig {
       subjectHint: string;
       messageLabel: string;
       messageHint: string;
-      honeypotLabel: string;
     };
     submitLabel: string;
-    submittingLabel: string;
     successMessage: string;
-    errorFallbackMessage: string;
   };
   routes: {
     home: PageStubContent;
@@ -244,7 +253,21 @@ export const siteConfig: SiteConfig = {
     socialLabel: "Profiles",
     formTitle: "Send a Message",
     formDescription:
-      "Messages are validated and delivered directly via Resend.",
+      "Fill in your details, choose a WhatsApp number, then review and send your message in WhatsApp.",
+    whatsappRecipientLabel: "Choose a WhatsApp number",
+    whatsappRecipientHint: "Select where you would like to send your message.",
+    whatsappPreviewTitle: "Your message is ready",
+    whatsappOpenLabel: "Open WhatsApp",
+    whatsappMessageIntro:
+      "Hello, I found your portfolio and would like to get in touch.",
+    whatsappMessageLabels: {
+      name: "Name",
+      email: "Email",
+      subject: "Subject",
+      message: "Message",
+    },
+    whatsappSendHint:
+      "WhatsApp will open with this message filled in. Review it there and tap Send to deliver it.",
     fields: {
       nameLabel: "Full name",
       nameHint: "Your name or organization.",
@@ -256,14 +279,10 @@ export const siteConfig: SiteConfig = {
       messageLabel: "Message",
       messageHint:
         "Share project context, timeline, or question (at least 10 characters).",
-      honeypotLabel: "Leave this field blank",
     },
-    submitLabel: "Send Message",
-    submittingLabel: "Sending...",
+    submitLabel: "Prepare WhatsApp message",
     successMessage:
-      "Thank you — your message has been sent. I will reply as soon as possible.",
-    errorFallbackMessage:
-      "Unable to send your message right now. Please try again or email directly.",
+      "Open WhatsApp and tap Send when you are ready to deliver it.",
   },
   routes: {
     home: {
