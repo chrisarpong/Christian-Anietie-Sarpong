@@ -141,7 +141,7 @@ export function Navbar() {
         <Link
           href="/"
           aria-label={profile.name}
-          className="inline-flex min-h-10 items-center gap-2.5 font-display text-base font-bold tracking-tight text-foreground transition-colors hover:text-accent-text"
+          className="inline-flex min-h-10 items-center gap-3 font-display text-base font-bold tracking-tight text-foreground transition-colors hover:text-accent-text"
         >
           <Image
             src={profile.portrait}
@@ -150,6 +150,9 @@ export function Navbar() {
             height={40}
             className="size-9 rounded-full border border-accent object-cover object-center"
           />
+          <span className="hidden max-w-[12rem] truncate sm:inline">
+            {profile.name}
+          </span>
         </Link>
 
         <div className="flex items-center gap-3">
@@ -186,6 +189,18 @@ export function Navbar() {
               </Suspense>
             </ul>
           </nav>
+
+          <Link
+            href={profile.cvUrl ?? "/contact"}
+            className="inline-flex min-h-10 items-center justify-center rounded-[var(--radius-pill)] border border-accent bg-accent px-4 py-2 text-sm font-semibold text-[#17120a] shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <span className="hidden sm:inline">
+              {siteConfig.headerCtaLabel}
+            </span>
+            <span className="sm:hidden" aria-hidden="true">
+              CV
+            </span>
+          </Link>
 
           <ThemeToggle />
         </div>

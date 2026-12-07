@@ -18,6 +18,10 @@ export interface SiteConfig {
   skipToContentLabel: string;
   primaryNavLabel: string;
   mobileMenuLabel: string;
+  headerCtaLabel: string;
+  footerIntroLabel: string;
+  footerContactLabel: string;
+  whatsappLabel: string;
   themeToggleLabels: {
     toLight: string;
     toDark: string;
@@ -64,6 +68,11 @@ export interface SiteConfig {
     missingImageLabel: string;
     lightboxLabel: string;
     missingImageNoticePrefix: string;
+    deviceShowcaseTitle: string;
+    desktopScreenLabel: string;
+    samsungDeviceLabel: string;
+    iphoneDeviceLabel: string;
+    liveCaptureLabel: string;
     sections: {
       summary: string;
       problem: string;
@@ -136,6 +145,10 @@ export const siteConfig: SiteConfig = {
   skipToContentLabel: "Skip to main content",
   primaryNavLabel: "Primary",
   mobileMenuLabel: "Menu",
+  headerCtaLabel: "Download CV",
+  footerIntroLabel: "Software Engineer · Accra, Ghana",
+  footerContactLabel: "Let’s talk",
+  whatsappLabel: "WhatsApp",
   themeToggleLabels: {
     toLight: "Switch to light theme",
     toDark: "Switch to dark theme",
@@ -191,6 +204,11 @@ export const siteConfig: SiteConfig = {
     missingImageLabel: "Screenshot needed",
     lightboxLabel: "Project screenshot viewer",
     missingImageNoticePrefix: "Image file to add:",
+    deviceShowcaseTitle: "Website shown on devices",
+    desktopScreenLabel: "Desktop browser",
+    samsungDeviceLabel: "Samsung Galaxy",
+    iphoneDeviceLabel: "iPhone 18 Pro Max",
+    liveCaptureLabel: "Saved website capture · select to open live site",
     sections: {
       summary: "Summary",
       problem: "Problem",

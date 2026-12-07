@@ -36,6 +36,11 @@ export interface ProfileData {
   github: string;
   linkedin: string;
   socials: SocialLink[];
+  whatsappContacts: Array<{
+    label: string;
+    display: string;
+    href: string;
+  }>;
   highlights: HighlightMetric[];
   aboutStory: {
     eyebrow: string;
@@ -71,6 +76,18 @@ export const profile: ProfileData = {
       platform: "LinkedIn",
       label: "LinkedIn",
       href: "https://www.linkedin.com/in/christian-sarpong-5751a626b/",
+    },
+  ],
+  whatsappContacts: [
+    {
+      label: "WhatsApp · +233 24 324 0668",
+      display: "+233 24 324 0668",
+      href: "https://wa.me/233243240668",
+    },
+    {
+      label: "WhatsApp · +233 20 681 4852",
+      display: "+233 20 681 4852",
+      href: "https://wa.me/233206814852",
     },
   ],
   highlights: [
