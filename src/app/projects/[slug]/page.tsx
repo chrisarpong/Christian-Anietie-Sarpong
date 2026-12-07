@@ -302,25 +302,35 @@ async function ProjectDetailContent({
         </section>
       </div>
 
-      <section aria-labelledby="project-gallery-heading" className="space-y-5">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-text">
-              {sections.images}
-            </p>
-            <h2
-              className="mt-2 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
-              id="project-gallery-heading"
-            >
-              {project.title}
-            </h2>
+      {project.images.length > 0 || (project.illustrations?.length ?? 0) > 0 ? (
+        <section
+          aria-labelledby="project-gallery-heading"
+          className="space-y-5"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-text">
+                {sections.images}
+              </p>
+              <h2
+                className="mt-2 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
+                id="project-gallery-heading"
+              >
+                {project.title}
+              </h2>
+            </div>
+            {project.images.length > 0 ? (
+              <p className="text-sm text-muted">
+                {siteConfig.projectsPage.galleryHint}
+              </p>
+            ) : null}
           </div>
-          <p className="text-sm text-muted">
-            {siteConfig.projectsPage.galleryHint}
-          </p>
-        </div>
-        <ProjectGallery images={project.images} />
-      </section>
+          <ProjectGallery
+            images={project.images}
+            illustrations={project.illustrations}
+          />
+        </section>
+      ) : null}
 
       <nav
         aria-label={`${prevProjectLabel} / ${nextProjectLabel}`}

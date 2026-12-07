@@ -6,12 +6,21 @@ export interface ProjectLink {
 }
 
 export interface ProjectImage {
-  src: string | null;
-  expectedPath: string;
+  src: string;
   alt: string;
   caption: string;
-  kind?: "capture" | "concept";
+  kind?: "capture";
 }
+
+export interface ProjectIllustrationData {
+  kind: "factopay-transfer" | "pledgepay-savings" | "gabby-admin";
+  alt: string;
+}
+
+export const confidentialVisualLabel =
+  "Illustrative visual · Client work is confidential";
+
+export const confidentialVisualAlt = confidentialVisualLabel;
 
 export interface ProjectDeviceShowcase {
   desktopImage: string;
@@ -49,6 +58,7 @@ export interface Project {
   techStack: string[];
   links: ProjectLink[];
   images: ProjectImage[];
+  illustrations?: ProjectIllustrationData[];
   deviceShowcase?: ProjectDeviceShowcase;
 }
 
@@ -93,20 +103,6 @@ export const projects: Project[] = [
         },
       ],
     },
-    keyDecisions: [
-      {
-        decision:
-          "Use Convex server functions and collections for the platform's commerce workflows.",
-        tradeOff:
-          "Application data and backend workflows depend on Convex's serverless platform.",
-      },
-      {
-        decision:
-          "Use Clerk authentication alongside role-based admin access and audit logging.",
-        tradeOff:
-          "Staff access depends on correct role configuration and the identity provider integration.",
-      },
-    ],
     outcome:
       "Built a full-stack tailoring and e-commerce platform with bespoke fittings, ready-to-wear shopping, real-time order tracking, and a 12+ module admin dashboard.",
     techStack: [
@@ -136,45 +132,18 @@ export const projects: Project[] = [
     images: [
       {
         src: "/images/projects/gabby-newluk-live-desktop.jpg",
-        expectedPath: "/images/projects/gabby-newluk-live-desktop.jpg",
         alt: "Captured desktop view of the live Gabby Newluk storefront",
         caption: "Live website capture: desktop storefront",
         kind: "capture",
       },
       {
         src: "/images/projects/gabby-newluk-live-mobile.jpg",
-        expectedPath: "/images/projects/gabby-newluk-live-mobile.jpg",
         alt: "Captured mobile view of the live Gabby Newluk storefront",
         caption: "Live website capture: mobile storefront",
         kind: "capture",
       },
-      {
-        src: null,
-        expectedPath: "/images/projects/gabby-newluk-staff-login-desktop.png",
-        alt: "Screenshot needed for the Gabby Newluk staff sign-in page",
-        caption: "Staff sign-in page · desktop screenshot needed",
-      },
-      {
-        src: null,
-        expectedPath: "/images/projects/gabby-newluk-staff-login-mobile.png",
-        alt: "Screenshot needed for the Gabby Newluk staff sign-in page on mobile",
-        caption: "Staff sign-in page · mobile screenshot needed",
-      },
-      {
-        src: null,
-        expectedPath:
-          "/images/projects/gabby-newluk-admin-dashboard-desktop.png",
-        alt: "Screenshot needed for the authenticated Gabby Newluk admin dashboard",
-        caption: "Admin dashboard · desktop screenshot needed",
-      },
-      {
-        src: null,
-        expectedPath:
-          "/images/projects/gabby-newluk-admin-dashboard-mobile.png",
-        alt: "Screenshot needed for the authenticated Gabby Newluk admin dashboard on mobile",
-        caption: "Admin dashboard · mobile screenshot needed",
-      },
     ],
+    illustrations: [{ kind: "gabby-admin", alt: confidentialVisualAlt }],
   },
   {
     slug: "factopay",
@@ -193,7 +162,8 @@ export const projects: Project[] = [
       steps: [
         {
           title: "Transfer Request",
-          detail: "Client submits transfer with an idempotency key",
+          detail:
+            "Redis-backed idempotency protects against duplicate processing",
         },
         {
           title: "Quote & Checks",
@@ -213,42 +183,14 @@ export const projects: Project[] = [
         },
       ],
     },
-    keyDecisions: [
-      {
-        decision:
-          "Use decimal.js for currency calculations and Redis-backed idempotency for duplicate-transfer protection.",
-        tradeOff:
-          "Money values need explicit decimal handling, and request retries depend on preserving idempotency keys.",
-      },
-      {
-        decision:
-          "Verify payment webhook signatures and process confirmations through a queued retry flow.",
-        tradeOff:
-          "Signature checks and queued retries add processing steps and can delay final confirmation.",
-      },
-    ],
     challenges:
       "Preventing duplicate transactions, double spending, and lost payment provider confirmations. Solved with a Redis-backed idempotency layer, safe read-check-write database operations, and a webhook pipeline using signature verification and queued retries.",
     outcome:
       "Developed the transfer engine and integrated payment providers with signature verification and queued webhook retries for payment confirmations.",
     techStack: ["NestJS", "TypeScript", "Redis", "decimal.js", "REST APIs"],
     links: [],
-    images: [
-      {
-        src: "/images/projects/factopay-transfer-flow.webp",
-        expectedPath: "/images/projects/factopay-transfer-flow.webp",
-        alt: "Illustrative cross-border transfer lifecycle concept",
-        caption:
-          "Concept artwork: remittance orchestration and webhook retry flow",
-        kind: "concept",
-      },
-      {
-        src: null,
-        expectedPath: "/images/projects/factopay-transfer-dashboard.jpg",
-        alt: "Screenshot needed for the FactoPay transfer dashboard or API output",
-        caption: "Real transfer dashboard or API output screenshot needed",
-      },
-    ],
+    images: [],
+    illustrations: [{ kind: "factopay-transfer", alt: confidentialVisualAlt }],
   },
   {
     slug: "pledgepay",
@@ -262,14 +204,6 @@ export const projects: Project[] = [
     role: "Freelance Mobile App Developer (React Native) — built the cross-platform app from scratch, implemented theming and animations, optimized rendering performance, and integrated backend REST APIs.",
     architecture:
       "React Native and Expo client featuring a custom light and dark mode theme across 30+ screens, React Native Reanimated and Expo Haptics for responsive contribution actions, and backend REST API integration for secure login, real-time balances, and transaction history.",
-    keyDecisions: [
-      {
-        decision:
-          "Replace heavy visual effects with lighter native-friendly alternatives for lower-end devices.",
-        tradeOff:
-          "The interface uses fewer demanding visual effects in exchange for smoother performance on constrained devices.",
-      },
-    ],
     challenges:
       "Heavy visual effects caused lag on lower-end devices. Automation scripts replaced those effects with lighter native-friendly alternatives; React Native Reanimated and Expo Haptics were also used for animations and feedback.",
     outcome:
@@ -283,28 +217,8 @@ export const projects: Project[] = [
       "REST APIs",
     ],
     links: [],
-    images: [
-      {
-        src: "/images/projects/pledgepay-light-dark.webp",
-        expectedPath: "/images/projects/pledgepay-light-dark.webp",
-        alt: "Illustrative mobile savings app concept in light and dark themes",
-        caption: "Concept artwork: personal and group savings app themes",
-        kind: "concept",
-      },
-      {
-        src: "/images/projects/pledgepay-contributions.webp",
-        expectedPath: "/images/projects/pledgepay-contributions.webp",
-        alt: "Illustrative group savings contribution concept for mobile",
-        caption: "Concept artwork: group contributions and balance history",
-        kind: "concept",
-      },
-      {
-        src: null,
-        expectedPath: "/images/projects/pledgepay-app-screens.jpg",
-        alt: "Screenshots needed from the PledgePay savings application",
-        caption: "Real app screenshots of savings and contributions needed",
-      },
-    ],
+    images: [],
+    illustrations: [{ kind: "pledgepay-savings", alt: confidentialVisualAlt }],
   },
   {
     slug: "ministry-embassy-websites",
@@ -318,7 +232,6 @@ export const projects: Project[] = [
     role: "IT Support Officer and Software Developer (National Service) — designed, built, and deployed all 72 mission/embassy sites, stabilized at-risk servers, and containerized internal tools.",
     architecture:
       "Built across Next.js, TypeScript, Node.js, Express.js, PostgreSQL, and Django hosted on cPanel, alongside Docker, Convex, and PostgreSQL for internal and mission-specific tooling.",
-    keyDecisions: [],
     challenges:
       "Hosting and server issues placed Ministry websites at risk of going offline. Solved by diagnosing server and hosting faults directly and restoring affected platforms before extended downtime occurred.",
     outcome:
@@ -351,23 +264,15 @@ export const projects: Project[] = [
     images: [
       {
         src: "/images/projects/ministry-missions-live-desktop.jpg",
-        expectedPath: "/images/projects/ministry-missions-live-desktop.jpg",
         alt: "Captured desktop view of the High Commission of Ghana in London website",
         caption: "Live website capture: desktop mission website",
         kind: "capture",
       },
       {
         src: "/images/projects/ministry-missions-live-mobile.jpg",
-        expectedPath: "/images/projects/ministry-missions-live-mobile.jpg",
         alt: "Captured mobile view of the High Commission of Ghana in London website",
         caption: "Live website capture: mobile mission website",
         kind: "capture",
-      },
-      {
-        src: null,
-        expectedPath: "/images/projects/ghana-missions-additional-sites.jpg",
-        alt: "Screenshots needed from additional Ghanaian mission websites",
-        caption: "Additional mission website screenshots needed",
       },
     ],
   },
@@ -383,25 +288,10 @@ export const projects: Project[] = [
     role: "Final Year University Project — designed and built a fraud detection system using Neo4j graph database modeling.",
     architecture:
       "Used Neo4j graph database modeling to identify suspicious transaction patterns and connections between accounts.",
-    keyDecisions: [],
     outcome:
       "Designed and built a graph-based fraud detection system for mobile money transactions as a university final-year project.",
     techStack: ["Neo4j", "Graph Modeling"],
     links: [],
-    images: [
-      {
-        src: "/images/projects/fraud-detection-neo4j-graph.webp",
-        expectedPath: "/images/projects/fraud-detection-neo4j-graph.webp",
-        alt: "Illustrative graph of mobile money accounts and transaction connections",
-        caption: "Concept artwork: account and transaction relationship graph",
-        kind: "concept",
-      },
-      {
-        src: null,
-        expectedPath: "/images/projects/fraud-detection-neo4j-results.jpg",
-        alt: "Screenshot needed of the mobile money fraud detection analysis",
-        caption: "Real Neo4j query or analysis screenshot needed",
-      },
-    ],
+    images: [],
   },
 ];

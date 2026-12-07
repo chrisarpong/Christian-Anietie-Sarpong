@@ -64,15 +64,12 @@ export interface SiteConfig {
     closeLightboxLabel: string;
     prevImageLabel: string;
     nextImageLabel: string;
-    missingImageLabel: string;
     lightboxLabel: string;
-    missingImageNoticePrefix: string;
     deviceShowcaseTitle: string;
     desktopScreenLabel: string;
     mobilePreviewLabel: string;
     liveCaptureLabel: string;
     liveCaptureBadge: string;
-    conceptArtworkLabel: string;
     sections: {
       summary: string;
       problem: string;
@@ -203,20 +200,17 @@ export const siteConfig: SiteConfig = {
     backToProjectsLabel: "Back to all projects",
     prevProjectLabel: "Previous project",
     nextProjectLabel: "Next project",
-    galleryHint: "Select any preview to inspect full size.",
+    galleryHint: "Select a live capture to inspect it full size.",
     openLightboxLabel: "Inspect preview",
     closeLightboxLabel: "Close preview",
     prevImageLabel: "Previous",
     nextImageLabel: "Next",
-    missingImageLabel: "Screenshot needed",
     lightboxLabel: "Project screenshot viewer",
-    missingImageNoticePrefix: "Image file to add:",
     deviceShowcaseTitle: "Website shown on devices",
     desktopScreenLabel: "Desktop browser",
     mobilePreviewLabel: "Mobile preview",
     liveCaptureLabel: "Saved website capture · select to open live site",
     liveCaptureBadge: "Live capture",
-    conceptArtworkLabel: "Concept artwork",
     sections: {
       summary: "Summary",
       problem: "Problem",
@@ -229,7 +223,7 @@ export const siteConfig: SiteConfig = {
       outcome: "Outcome",
       techStack: "Tech Stack",
       links: "Live & Repository Links",
-      images: "Screenshot Gallery",
+      images: "Project Visuals",
     },
   },
   aboutPage: {

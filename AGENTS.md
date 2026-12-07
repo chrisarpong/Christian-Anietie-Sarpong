@@ -12,12 +12,12 @@ Project guidelines and engineering standards for this personal portfolio website
 
 ## Architecture & Content Rules
 
-- **Typed Data Layer:** All site content lives in typed data files under `/src/data`:
+- **Typed Data Layer:** Portfolio facts and copy live in typed data files under `/src/data`:
   - `src/data/profile.ts`
   - `src/data/projects.ts`
   - `src/data/experience.ts`
   - `src/data/skills.ts`
-- **No Hardcoded Copy:** Components must consume content from `/src/data` (or shared site configuration) and never hardcode portfolio copy.
+- **No Hardcoded Portfolio Copy:** Components must consume content about Christian, his experience, skills, projects, metrics, and biography from `/src/data` (or shared site configuration). Generic interface labels and interaction text may remain in components.
 - **Privacy:** Never publish phone numbers or referee details anywhere on the site (including data files, metadata, comments, or components).
 
 ## Quality, Accessibility & Performance

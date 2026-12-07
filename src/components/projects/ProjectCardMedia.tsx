@@ -1,11 +1,11 @@
 import Image from "next/image";
 import type { Project, ProjectImage } from "@/data/projects";
 import { siteConfig } from "@/data/site";
+import { ProjectIllustration } from "@/components/projects/ProjectIllustration";
 
 export function ProjectCardMedia({ project }: { project: Project }) {
   const image = project.images.find(
-    (candidate): candidate is ProjectImage & { src: string } =>
-      candidate.src !== null
+    (candidate): candidate is ProjectImage => candidate.src.length > 0
   );
   const liveLink = project.links.find((link) => link.href.startsWith("http"));
 
@@ -57,13 +57,19 @@ export function ProjectCardMedia({ project }: { project: Project }) {
           sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 420px"
           src={image.src}
         />
-        {image.kind ? (
+        {image.kind === "capture" ? (
           <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-black/65 px-2.5 py-1 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-            {image.kind === "capture"
-              ? siteConfig.projectsPage.liveCaptureBadge
-              : siteConfig.projectsPage.conceptArtworkLabel}
+            {siteConfig.projectsPage.liveCaptureBadge}
           </span>
         ) : null}
+      </div>
+    );
+  }
+
+  if (project.illustrations?.[0]) {
+    return (
+      <div className="-mx-6 -mt-6 mb-5 overflow-hidden rounded-t-[calc(var(--radius-lg)-1px)] border-b border-border bg-background">
+        <ProjectIllustration illustration={project.illustrations[0]} />
       </div>
     );
   }
