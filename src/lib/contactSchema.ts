@@ -21,8 +21,6 @@ export const contactSchema = z.object({
     .trim()
     .min(10, "Please enter a message of at least 10 characters.")
     .max(3000, "Message must be 3000 characters or fewer."),
-  // Honeypot field: bots often populate hidden fields; humans leave it blank.
-  company: z.string().max(200).optional().default(""),
 });
 
 export type ContactFormValues = z.infer<typeof contactSchema>;
