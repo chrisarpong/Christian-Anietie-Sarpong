@@ -18,7 +18,6 @@ Project guidelines and engineering standards for this personal portfolio website
   - `src/data/experience.ts`
   - `src/data/skills.ts`
 - **No Hardcoded Copy:** Components must consume content from `/src/data` (or shared site configuration) and never hardcode portfolio copy.
-- **Accuracy First:** Never invent facts, metrics, dates, or links. When information is missing or pending, use a clearly marked `TODO` placeholder.
 - **Privacy:** Never publish phone numbers or referee details anywhere on the site (including data files, metadata, comments, or components).
 
 ## Quality, Accessibility & Performance
@@ -28,6 +27,28 @@ Project guidelines and engineering standards for this personal portfolio website
 - **Performance:** Target Lighthouse 95+ across Performance, Accessibility, Best Practices, and SEO.
 - **Component Design:** Keep components small, focused, and reusable.
 - **Dependencies:** Keep `package.json` lean—do not install or retain unused dependencies.
+
+## Accuracy & Truthfulness
+
+- Never invent facts, metrics, dates, links, decisions or trade-offs. Every claim must come from the CV, from something Christian supplied, or from a live URL he gave.
+- Generic reasoning ("this adds processing steps") is NOT a decision or trade-off. Only include a trade-off Christian has stated. Otherwise omit the section.
+- Missing information goes in code comments or the final report, never in rendered UI. No visitor-facing "TODO", "Screenshot needed", "Image file to add", or file paths. If a field is empty, hide the element.
+- A test must fail the build if "TODO" or "needed" placeholder text appears in rendered project data.
+
+## Confidential Work & Images
+
+- Real screenshots only for projects with a public URL, captured from the live site.
+- Confidential client projects (FactoPay, PledgePay, Gabby admin dashboard) use illustrative visuals only, built as React/SVG with obviously fake sample data. Never show real client data, names, amounts or logos.
+- Every illustrative visual must carry the visible label "Illustrative visual · Client work is confidential" and say so in the alt text.
+- Never generate fake product screenshots with external image tools.
+- Christian's own projects (e.g. the fraud-detection project) use real captures on synthetic data, not concept art.
+
+## Working Agreement
+
+- One agent edits the repo at a time. Run `git status` first and report any uncommitted changes you did not make.
+- Never commit, push, merge or deploy without Christian's explicit approval. Use a preview branch, never main.
+- Before reporting done: run lint, typecheck, test and build, and list anything you could not verify.
+- Never submit the contact form or send real email in tests.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
