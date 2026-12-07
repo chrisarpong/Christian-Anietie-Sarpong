@@ -29,9 +29,6 @@ export default function AboutPage() {
                 title={aboutStory.title}
                 description={aboutStory.lead}
               />
-              <p className="max-w-2xl text-base leading-relaxed text-foreground/90 [text-wrap:pretty]">
-                {profile.bio}
-              </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Button href="/contact" variant="primary">
                   {siteConfig.aboutPage.ctaLabel}
@@ -61,8 +58,27 @@ export default function AboutPage() {
                     </span>
                     <CardTitle>{chapter.title}</CardTitle>
                   </CardHeader>
-                  <CardContent className="text-sm leading-relaxed text-muted [text-wrap:pretty]">
-                    {chapter.body}
+                  <CardContent className="space-y-4 text-sm leading-relaxed text-muted [text-wrap:pretty]">
+                    <p className="font-medium text-foreground">
+                      {chapter.summary}
+                    </p>
+                    <ul className="space-y-2.5">
+                      {chapter.highlights.map((highlight) => (
+                        <li key={highlight} className="flex gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="mt-[0.6rem] size-1.5 shrink-0 rounded-full bg-accent"
+                          />
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <details className="group border-t border-border pt-3">
+                      <summary className="min-h-10 cursor-pointer font-medium text-accent-text marker:text-accent">
+                        {siteConfig.aboutPage.chapterDetailsLabel}
+                      </summary>
+                      <p className="pt-2">{chapter.body}</p>
+                    </details>
                   </CardContent>
                 </Card>
               </Reveal>

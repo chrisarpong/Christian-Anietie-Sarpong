@@ -43,17 +43,14 @@ function NavItems({ pathname }: { pathname: string }) {
 
 function ActiveNavItems({
   menuRef,
-  headerRef,
 }: {
   menuRef: React.RefObject<HTMLUListElement | null>;
-  headerRef: React.RefObject<HTMLElement | null>;
 }) {
   const pathname = usePathname();
 
   useEffect(() => {
     const menu = menuRef.current;
-    const header = headerRef.current;
-    if (!menu || !header || header.classList.contains("is-wide")) return;
+    if (!menu) return;
     if (
       typeof menu.matches === "function" &&
       menu.matches(":popover-open") &&
@@ -61,71 +58,38 @@ function ActiveNavItems({
     ) {
       menu.hidePopover();
     }
-  }, [pathname, menuRef, headerRef]);
+  }, [pathname, menuRef]);
 
   return <NavItems pathname={pathname} />;
 }
 
 export function Navbar() {
   const headerRef = useRef<HTMLElement>(null);
-  const innerRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLUListElement>(null);
-  const lastWideWidthRef = useRef<number>(0);
 
   useEffect(() => {
     const header = headerRef.current;
-    const inner = innerRef.current;
     const menu = menuRef.current;
-    if (!header || !inner || !menu) return;
+    if (!header || !menu) return;
 
-    const updateLayout = (forceMeasure = false) => {
-      const currentlyWide = header.classList.contains("is-wide");
-      const currentWidth = header.clientWidth;
+    const wideLayout = window.matchMedia("(min-width: 64rem)");
+    const updateLayout = () => {
+      const isWide = wideLayout.matches;
+      header.classList.toggle("is-wide", isWide);
 
-      if (
-        !currentlyWide &&
-        !forceMeasure &&
-        currentWidth <= lastWideWidthRef.current
-      ) {
-        return;
-      }
-
-      const wasOpen =
-        !currentlyWide &&
-        typeof menu.matches === "function" &&
-        menu.matches(":popover-open");
-
-      header.classList.add("is-measuring", "is-wide");
-      menu.removeAttribute("popover");
-
-      const fits = inner.scrollWidth <= inner.clientWidth;
-
-      if (!fits) {
-        header.classList.remove("is-wide");
-        menu.setAttribute("popover", "auto");
-        lastWideWidthRef.current = currentWidth;
-        if (wasOpen && typeof menu.showPopover === "function") {
-          menu.showPopover();
-        }
+      if (isWide) {
+        if (menu.matches(":popover-open")) menu.hidePopover();
+        menu.removeAttribute("popover");
       } else {
-        lastWideWidthRef.current = 0;
+        menu.setAttribute("popover", "auto");
       }
-
-      requestAnimationFrame(() => {
-        header.classList.remove("is-measuring");
-      });
     };
 
-    updateLayout(true);
-
-    const observer = new ResizeObserver(() => {
-      updateLayout(false);
-    });
-    observer.observe(header);
-    observer.observe(menu);
+    updateLayout();
+    wideLayout.addEventListener("change", updateLayout);
 
     return () => {
-      observer.disconnect();
+      wideLayout.removeEventListener("change", updateLayout);
     };
   }, []);
 
@@ -134,10 +98,7 @@ export function Navbar() {
       ref={headerRef}
       className="site-header sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/80"
     >
-      <div
-        ref={innerRef}
-        className="header-inner mx-auto flex max-w-[var(--container-max)] items-center justify-between gap-6 px-[var(--space-gutter)] py-3"
-      >
+      <div className="header-inner mx-auto flex max-w-[var(--container-max)] items-center justify-between gap-6 px-[var(--space-gutter)] py-3">
         <Link
           href="/"
           aria-label={profile.name}
@@ -185,13 +146,14 @@ export function Navbar() {
               className="site-menu gap-1 rounded-[var(--radius-lg)] border border-border-strong bg-surface p-2 shadow-xl"
             >
               <Suspense fallback={<NavItems pathname="" />}>
-                <ActiveNavItems menuRef={menuRef} headerRef={headerRef} />
+                <ActiveNavItems menuRef={menuRef} />
               </Suspense>
             </ul>
           </nav>
 
           <Link
             href={profile.cvUrl ?? "/contact"}
+            aria-label={siteConfig.headerCtaLabel}
             className="inline-flex min-h-10 items-center justify-center rounded-[var(--radius-pill)] border border-accent bg-accent px-4 py-2 text-sm font-semibold text-[#17120a] shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <span className="hidden sm:inline">

@@ -140,28 +140,41 @@ async function ProjectDetailContent({
               </p>
             </div>
           </div>
+          <div className="space-y-4 border-t border-border pt-5">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-text">
+                {sections.techStack}
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {project.techStack.map((tech) => (
+                  <li key={tech}>
+                    <Badge variant="outline">{tech}</Badge>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {project.links.length ? (
+              <div className="flex flex-wrap gap-3">
+                {project.links.map((link) => (
+                  <Button
+                    external={link.href.startsWith("http")}
+                    href={link.href}
+                    key={link.label}
+                    size="sm"
+                    variant="secondary"
+                  >
+                    {link.label} <span aria-hidden="true">↗</span>
+                  </Button>
+                ))}
+              </div>
+            ) : null}
+          </div>
         </div>
       </header>
 
       {project.deviceShowcase ? (
         <ProjectDeviceShowcase project={project} />
       ) : null}
-
-      <section aria-labelledby="project-tech-heading" className="space-y-4">
-        <h2
-          className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-accent-text"
-          id="project-tech-heading"
-        >
-          {sections.techStack}
-        </h2>
-        <ul className="flex flex-wrap gap-2">
-          {project.techStack.map((tech) => (
-            <li key={tech}>
-              <Badge variant="outline">{tech}</Badge>
-            </li>
-          ))}
-        </ul>
-      </section>
 
       <section aria-labelledby="project-problem-heading">
         <Card>
@@ -288,29 +301,6 @@ async function ProjectDetailContent({
           </Card>
         </section>
       </div>
-
-      {project.links.length ? (
-        <section aria-labelledby="project-links-heading" className="space-y-4">
-          <h2
-            className="font-display text-2xl font-semibold tracking-tight text-foreground"
-            id="project-links-heading"
-          >
-            {sections.links}
-          </h2>
-          <div className="flex flex-wrap gap-3">
-            {project.links.map((link) => (
-              <Button
-                external={link.href.startsWith("http")}
-                href={link.href}
-                key={link.label}
-                variant="secondary"
-              >
-                {link.label} <span aria-hidden="true">↗</span>
-              </Button>
-            ))}
-          </div>
-        </section>
-      ) : null}
 
       <section aria-labelledby="project-gallery-heading" className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-3">

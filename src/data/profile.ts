@@ -13,6 +13,8 @@ export interface HighlightMetric {
 export interface StoryChapter {
   index: string;
   title: string;
+  summary: string;
+  highlights: string[];
   body: string;
 }
 
@@ -28,7 +30,6 @@ export interface ProfileData {
   portrait: string;
   title: string;
   valueProposition: string;
-  bio: string;
   location: string;
   email: string;
   cvUrl: string | null;
@@ -36,11 +37,6 @@ export interface ProfileData {
   github: string;
   linkedin: string;
   socials: SocialLink[];
-  whatsappContacts: Array<{
-    label: string;
-    display: string;
-    href: string;
-  }>;
   highlights: HighlightMetric[];
   aboutStory: {
     eyebrow: string;
@@ -59,7 +55,6 @@ export const profile: ProfileData = {
   title: "Software Engineer & IT Professional",
   valueProposition:
     "Building full-stack web platforms, fintech backends, and reliable IT systems in Accra.",
-  bio: "I am a Software Engineer and IT Professional based in Accra, Ghana, with three years of experience spanning full-stack web and mobile development, backend systems, and hands-on IT support. During my National Service at the Ministry of Foreign Affairs and Regional Integration, I designed, built, and deployed 72 websites for Ghanaian missions and embassies while managing Active Directory, servers, and internal tools. I have also worked on contract and freelance fintech and e-commerce projects, including a NestJS remittance backend, a Convex commerce backend, and a React Native savings app. I use AI coding tools to work efficiently on technical projects.",
   location: "Accra, Ghana",
   email: "christiananietie10@gmail.com",
   cvUrl: "/cv",
@@ -76,18 +71,6 @@ export const profile: ProfileData = {
       platform: "LinkedIn",
       label: "LinkedIn",
       href: "https://www.linkedin.com/in/christian-sarpong-5751a626b/",
-    },
-  ],
-  whatsappContacts: [
-    {
-      label: "WhatsApp · +233 24 324 0668",
-      display: "+233 24 324 0668",
-      href: "https://wa.me/233243240668",
-    },
-    {
-      label: "WhatsApp · +233 20 681 4852",
-      display: "+233 20 681 4852",
-      href: "https://wa.me/233206814852",
     },
   ],
   highlights: [
@@ -118,16 +101,37 @@ export const profile: ProfileData = {
       {
         index: "01",
         title: "IT Support & Systems Foundation",
+        summary:
+          "Hands-on support and systems work shaped a reliability-first approach.",
+        highlights: [
+          "Active Directory user management and systems administration.",
+          "Network troubleshooting, hardware repair, and remote desktop support.",
+          "BSc in Information Technology (2022–2025) and Alison IT Support Certificate.",
+        ],
         body: "I started with hands-on technical support, systems administration, Active Directory user management, network troubleshooting, hardware repair, and remote desktop operations. Alongside earning my BSc in Information Technology at Ghana Communication Technology University (2022–2025) and completing Alison's IT Support Certificate, I learned how reliability at the infrastructure layer shapes every user-facing product.",
       },
       {
         index: "02",
         title: "Growing into Full-Stack & Mobile Engineering",
+        summary:
+          "Internship work in product delivery grew into full-stack and mobile contracts.",
+        highlights: [
+          "2024 Edfrica internship spanning UI/UX design and web development.",
+          "PledgePay: a 30+ screen React Native and Expo savings app.",
+          "FactoPay remittance backend and Gabby Newluk commerce platform.",
+        ],
         body: "During my 2024 internship at Edfrica, I combined UI/UX design with React, Next.js, TypeScript, Node.js, Express.js, and Paystack integration, deploying production sites with Git and Vercel. From there I delivered freelance and contract products: PledgePay (a 30+ screen React Native and Expo savings app tuned for lower-end devices), FactoPay (a NestJS domain-driven remittance backend with Redis idempotency and decimal.js), and Gabby Newluk (a React 19 and Convex tailoring and e-commerce platform).",
       },
       {
         index: "03",
         title: "National Service at the Ministry of Foreign Affairs",
+        summary:
+          "National Service combined software delivery with operational IT support.",
+        highlights: [
+          "IT Support Officer and Software Developer from October 2025 to September 2026.",
+          "Designed, built, and deployed 72 websites for Ghanaian missions and embassies.",
+          "Supported servers, Active Directory onboarding, and internal tools.",
+        ],
         body: "From October 2025 to September 2026, I served full-time as IT Support Officer and Software Developer at Ghana's Ministry of Foreign Affairs and Regional Integration. I designed, built, and deployed 72 websites for Ghanaian missions and embassies across Next.js, TypeScript, Node.js, Express.js, PostgreSQL, and Django on cPanel, stabilized at-risk servers to prevent downtime, managed Active Directory onboarding, and containerized internal tools with Docker, Convex, and PostgreSQL.",
       },
     ],

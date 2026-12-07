@@ -28,10 +28,10 @@ export function ContactForm() {
     {}
   );
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [whatsappHref, setWhatsappHref] = useState(
-    profile.whatsappContacts[0]?.href ?? ""
-  );
-  const [preparedMessage, setPreparedMessage] = useState<string | null>(null);
+  const [preparedDraft, setPreparedDraft] = useState<{
+    subject: string;
+    body: string;
+  } | null>(null);
 
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
@@ -45,7 +45,7 @@ export function ContactForm() {
 
   const handleChange = (field: FieldName, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));
-    setPreparedMessage(null);
+    setPreparedDraft(null);
 
     if (touched[field] || errors[field]) {
       setErrors((current) => ({
@@ -92,34 +92,30 @@ export function ContactForm() {
       };
       setTouched({ name: true, email: true, subject: true, message: true });
       setErrors(nextErrors);
-      setPreparedMessage(null);
+      setPreparedDraft(null);
       focusFirstError(nextErrors);
       return;
     }
 
     const { contactPage } = siteConfig;
-    const labels = contactPage.whatsappMessageLabels;
-    setPreparedMessage(
-      [
-        contactPage.whatsappMessageIntro,
+    const labels = contactPage.emailMessageLabels;
+    setPreparedDraft({
+      subject: parsed.data.subject,
+      body: [
+        contactPage.emailMessageIntro,
         "",
         `${labels.name}: ${parsed.data.name}`,
         `${labels.email}: ${parsed.data.email}`,
-        `${labels.subject}: ${parsed.data.subject}`,
         "",
         `${labels.message}:`,
         parsed.data.message,
-      ].join("\n")
-    );
+      ].join("\n"),
+    });
   };
 
-  const selectedContact = profile.whatsappContacts.find(
-    (contact) => contact.href === whatsappHref
-  );
-  const whatsappUrl =
-    preparedMessage && selectedContact
-      ? `${selectedContact.href}?text=${encodeURIComponent(preparedMessage)}`
-      : undefined;
+  const emailUrl = preparedDraft
+    ? `mailto:${profile.email}?subject=${encodeURIComponent(preparedDraft.subject)}&body=${encodeURIComponent(preparedDraft.body)}`
+    : undefined;
   const { fields } = siteConfig.contactPage;
 
   return (
@@ -289,77 +285,42 @@ export function ContactForm() {
             ) : null}
           </div>
 
-          <fieldset className="space-y-2">
-            <legend className="text-sm font-medium text-foreground">
-              {siteConfig.contactPage.whatsappRecipientLabel}
-            </legend>
-            <p className="text-xs text-muted">
-              {siteConfig.contactPage.whatsappRecipientHint}
-            </p>
-            <div className="grid gap-2 sm:grid-cols-2">
-              {profile.whatsappContacts.map((contact) => (
-                <label
-                  key={contact.href}
-                  className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-[var(--radius-md)] border px-3 py-2 text-sm transition-colors ${
-                    whatsappHref === contact.href
-                      ? "border-accent bg-accent-subtle text-foreground"
-                      : "border-border-strong bg-background text-muted hover:border-foreground/50"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="whatsapp-recipient"
-                    value={contact.href}
-                    checked={whatsappHref === contact.href}
-                    onChange={() => {
-                      setWhatsappHref(contact.href);
-                      setPreparedMessage(null);
-                    }}
-                    className="size-4 accent-accent"
-                  />
-                  <span>{contact.display}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
           <Button type="submit" variant="primary" size="lg" className="w-full">
             {siteConfig.contactPage.submitLabel}
           </Button>
 
-          {preparedMessage ? (
+          {preparedDraft ? (
             <section
-              aria-labelledby="whatsapp-preview-heading"
+              aria-labelledby="email-preview-heading"
               aria-live="polite"
               className="space-y-4 rounded-[var(--radius-md)] border border-accent/40 bg-accent-subtle p-4 sm:p-5"
             >
               <div>
                 <h3
-                  id="whatsapp-preview-heading"
+                  id="email-preview-heading"
                   className="font-display text-lg font-semibold text-foreground"
                 >
-                  {siteConfig.contactPage.whatsappPreviewTitle}
+                  {siteConfig.contactPage.emailPreviewTitle}
                 </h3>
                 <p className="mt-1 text-sm text-muted">
                   {siteConfig.contactPage.successMessage}
                 </p>
               </div>
               <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-[var(--radius-sm)] border border-border bg-background p-3 font-sans text-sm leading-6 text-foreground">
-                {preparedMessage}
+                {preparedDraft.body}
               </pre>
-              {whatsappUrl ? (
+              {emailUrl ? (
                 <Button
-                  href={whatsappUrl}
-                  external
+                  href={emailUrl}
                   variant="primary"
                   size="lg"
                   className="w-full sm:w-auto"
                 >
-                  {siteConfig.contactPage.whatsappOpenLabel}
+                  {siteConfig.contactPage.emailOpenLabel}
                 </Button>
               ) : null}
               <p className="text-xs leading-5 text-muted">
-                {siteConfig.contactPage.whatsappSendHint}
+                {siteConfig.contactPage.emailSendHint}
               </p>
             </section>
           ) : null}

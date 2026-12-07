@@ -21,7 +21,6 @@ export interface SiteConfig {
   headerCtaLabel: string;
   footerIntroLabel: string;
   footerContactLabel: string;
-  whatsappLabel: string;
   themeToggleLabels: {
     toLight: string;
     toDark: string;
@@ -70,9 +69,10 @@ export interface SiteConfig {
     missingImageNoticePrefix: string;
     deviceShowcaseTitle: string;
     desktopScreenLabel: string;
-    samsungDeviceLabel: string;
-    iphoneDeviceLabel: string;
+    mobilePreviewLabel: string;
     liveCaptureLabel: string;
+    liveCaptureBadge: string;
+    conceptArtworkLabel: string;
     sections: {
       summary: string;
       problem: string;
@@ -96,6 +96,7 @@ export interface SiteConfig {
     certificationsEyebrow: string;
     certificationsTitle: string;
     ctaLabel: string;
+    chapterDetailsLabel: string;
   };
   contactPage: {
     eyebrow: string;
@@ -107,18 +108,16 @@ export interface SiteConfig {
     socialLabel: string;
     formTitle: string;
     formDescription: string;
-    whatsappRecipientLabel: string;
-    whatsappRecipientHint: string;
-    whatsappPreviewTitle: string;
-    whatsappOpenLabel: string;
-    whatsappMessageIntro: string;
-    whatsappMessageLabels: {
+    emailPreviewTitle: string;
+    emailOpenLabel: string;
+    emailMessageIntro: string;
+    emailMessageLabels: {
       name: string;
       email: string;
       subject: string;
       message: string;
     };
-    whatsappSendHint: string;
+    emailSendHint: string;
     fields: {
       nameLabel: string;
       nameHint: string;
@@ -157,7 +156,6 @@ export const siteConfig: SiteConfig = {
   headerCtaLabel: "Download CV",
   footerIntroLabel: "Software Engineer · Accra, Ghana",
   footerContactLabel: "Let’s talk",
-  whatsappLabel: "WhatsApp",
   themeToggleLabels: {
     toLight: "Switch to light theme",
     toDark: "Switch to dark theme",
@@ -215,9 +213,10 @@ export const siteConfig: SiteConfig = {
     missingImageNoticePrefix: "Image file to add:",
     deviceShowcaseTitle: "Website shown on devices",
     desktopScreenLabel: "Desktop browser",
-    samsungDeviceLabel: "Samsung Galaxy",
-    iphoneDeviceLabel: "iPhone 18 Pro Max",
+    mobilePreviewLabel: "Mobile preview",
     liveCaptureLabel: "Saved website capture · select to open live site",
+    liveCaptureBadge: "Live capture",
+    conceptArtworkLabel: "Concept artwork",
     sections: {
       summary: "Summary",
       problem: "Problem",
@@ -241,6 +240,7 @@ export const siteConfig: SiteConfig = {
     certificationsEyebrow: "Certifications & Training",
     certificationsTitle: "Verified Programs",
     ctaLabel: "Get in touch",
+    chapterDetailsLabel: "More context",
   },
   contactPage: {
     eyebrow: "Contact",
@@ -253,21 +253,19 @@ export const siteConfig: SiteConfig = {
     socialLabel: "Profiles",
     formTitle: "Send a Message",
     formDescription:
-      "Fill in your details, choose a WhatsApp number, then review and send your message in WhatsApp.",
-    whatsappRecipientLabel: "Choose a WhatsApp number",
-    whatsappRecipientHint: "Select where you would like to send your message.",
-    whatsappPreviewTitle: "Your message is ready",
-    whatsappOpenLabel: "Open WhatsApp",
-    whatsappMessageIntro:
+      "Fill in your details, then review your message in your email app before sending it.",
+    emailPreviewTitle: "Your email draft is ready",
+    emailOpenLabel: "Open email draft",
+    emailMessageIntro:
       "Hello, I found your portfolio and would like to get in touch.",
-    whatsappMessageLabels: {
+    emailMessageLabels: {
       name: "Name",
       email: "Email",
       subject: "Subject",
       message: "Message",
     },
-    whatsappSendHint:
-      "WhatsApp will open with this message filled in. Review it there and tap Send to deliver it.",
+    emailSendHint:
+      "Your email app will open with the subject and message filled in. Review the draft and send it from there.",
     fields: {
       nameLabel: "Full name",
       nameHint: "Your name or organization.",
@@ -280,9 +278,8 @@ export const siteConfig: SiteConfig = {
       messageHint:
         "Share project context, timeline, or question (at least 10 characters).",
     },
-    submitLabel: "Prepare WhatsApp message",
-    successMessage:
-      "Open WhatsApp and tap Send when you are ready to deliver it.",
+    submitLabel: "Prepare email draft",
+    successMessage: "Review the message in your email app before sending it.",
   },
   routes: {
     home: {

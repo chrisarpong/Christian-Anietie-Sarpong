@@ -69,19 +69,6 @@ export function Footer() {
                   </a>
                 </li>
               ))}
-              {profile.whatsappContacts.map((contact) => (
-                <li key={contact.href}>
-                  <a
-                    href={contact.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={contact.label}
-                    className="inline-flex min-h-10 items-center rounded-[var(--radius-pill)] border border-border-strong bg-background px-3 text-sm text-foreground transition-colors hover:border-accent hover:text-accent-text"
-                  >
-                    {siteConfig.whatsappLabel} · {contact.display}
-                  </a>
-                </li>
-              ))}
             </ul>
           </div>
         </div>
