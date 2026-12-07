@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Project, ProjectImage } from "@/data/projects";
+import { siteConfig } from "@/data/site";
 
 export function ProjectCardMedia({ project }: { project: Project }) {
   const image = project.images.find(
@@ -56,6 +57,13 @@ export function ProjectCardMedia({ project }: { project: Project }) {
           sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 420px"
           src={image.src}
         />
+        {image.kind ? (
+          <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-black/65 px-2.5 py-1 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-white backdrop-blur-sm">
+            {image.kind === "capture"
+              ? siteConfig.projectsPage.liveCaptureBadge
+              : siteConfig.projectsPage.conceptArtworkLabel}
+          </span>
+        ) : null}
       </div>
     );
   }

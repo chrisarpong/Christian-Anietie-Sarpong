@@ -44,7 +44,6 @@ export function ProjectGallery({ images }: ProjectGalleryProps) {
           >
             {image.src ? (
               <button
-                aria-label={`${projectsPage.openLightboxLabel}: ${image.alt}`}
                 className="group relative block aspect-[16/10] w-full cursor-zoom-in text-left"
                 onClick={() =>
                   setActiveIndex(
@@ -63,6 +62,13 @@ export function ProjectGallery({ images }: ProjectGalleryProps) {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 560px"
                   src={image.src}
                 />
+                {image.kind ? (
+                  <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-black/65 px-2.5 py-1 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-white backdrop-blur-sm">
+                    {image.kind === "capture"
+                      ? projectsPage.liveCaptureBadge
+                      : projectsPage.conceptArtworkLabel}
+                  </span>
+                ) : null}
               </button>
             ) : (
               <div className="flex aspect-[16/10] flex-col justify-between gap-4 border-b border-dashed border-border-strong p-5 sm:p-6">

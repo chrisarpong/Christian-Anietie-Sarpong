@@ -9,7 +9,6 @@ export function ProjectDeviceShowcase({ project }: { project: Project }) {
   if (!showcase || !liveLink) return null;
 
   const labels = siteConfig.projectsPage;
-  const openLabel = `${liveLink.label}: ${project.title}`;
 
   return (
     <section
@@ -31,7 +30,6 @@ export function ProjectDeviceShowcase({ project }: { project: Project }) {
       <div className="grid items-center gap-8 rounded-[var(--radius-lg)] border border-border bg-surface p-4 sm:p-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(17rem,0.7fr)] lg:p-8">
         <figure className="mx-auto w-full max-w-5xl">
           <a
-            aria-label={openLabel}
             className="group block rounded-[1.15rem] border-[0.45rem] border-[#373a40] bg-gradient-to-b from-[#1b1d22] via-[#090a0c] to-[#202228] p-[0.28rem] shadow-[0_32px_70px_-36px_rgba(0,0,0,0.95)] outline-offset-4 transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             href={liveLink.href}
             rel="noreferrer"
@@ -85,21 +83,12 @@ export function ProjectDeviceShowcase({ project }: { project: Project }) {
           </div>
         </figure>
 
-        <div className="mx-auto grid w-full max-w-[25rem] grid-cols-2 items-end gap-3 sm:gap-5 lg:max-w-none">
+        <div className="mx-auto w-full max-w-[14rem] lg:max-w-[15rem]">
           <PhonePreview
             alt={showcase.mobileAlt}
-            deviceLabel={labels.samsungDeviceLabel}
+            deviceLabel={labels.mobilePreviewLabel}
             href={liveLink.href}
             image={showcase.mobileImage}
-            openLabel={openLabel}
-            variant="samsung"
-          />
-          <PhonePreview
-            alt={showcase.mobileAlt}
-            deviceLabel={labels.iphoneDeviceLabel}
-            href={liveLink.href}
-            image={showcase.mobileImage}
-            openLabel={openLabel}
             variant="iphone"
           />
         </div>
@@ -113,20 +102,17 @@ function PhonePreview({
   deviceLabel,
   href,
   image,
-  openLabel,
   variant,
 }: {
   alt: string;
   deviceLabel: string;
   href: string;
   image: string;
-  openLabel: string;
   variant: "samsung" | "iphone";
 }) {
   return (
     <figure className="min-w-0">
       <a
-        aria-label={openLabel}
         className={`relative mx-auto block w-full max-w-[12rem] overflow-visible border-[0.22rem] p-[0.25rem] shadow-[0_25px_50px_-25px_rgba(0,0,0,0.95),inset_0_0_0_1px_rgba(255,255,255,0.38)] outline-offset-4 transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
           variant === "iphone"
             ? "rounded-[2.45rem] border-[#9da0a6] bg-gradient-to-br from-[#e0e1e3] via-[#45484f] to-[#c6c8cd]"

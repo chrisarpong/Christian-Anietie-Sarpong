@@ -7,16 +7,10 @@ import { motionTokens } from "@/lib/motion";
 export interface RevealProps {
   children: ReactNode;
   delay?: number;
-  y?: number;
   className?: string;
 }
 
-export function Reveal({
-  children,
-  delay = 0,
-  y = 14,
-  className = "",
-}: RevealProps) {
+export function Reveal({ children, delay = 0, className = "" }: RevealProps) {
   const prefersReducedMotion = useReducedMotion();
 
   if (prefersReducedMotion) {
@@ -25,7 +19,7 @@ export function Reveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{

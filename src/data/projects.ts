@@ -10,6 +10,7 @@ export interface ProjectImage {
   expectedPath: string;
   alt: string;
   caption: string;
+  kind?: "capture" | "concept";
 }
 
 export interface ProjectDeviceShowcase {
@@ -92,7 +93,20 @@ export const projects: Project[] = [
         },
       ],
     },
-    keyDecisions: [],
+    keyDecisions: [
+      {
+        decision:
+          "Use Convex server functions and collections for the platform's commerce workflows.",
+        tradeOff:
+          "Application data and backend workflows depend on Convex's serverless platform.",
+      },
+      {
+        decision:
+          "Use Clerk authentication alongside role-based admin access and audit logging.",
+        tradeOff:
+          "Staff access depends on correct role configuration and the identity provider integration.",
+      },
+    ],
     outcome:
       "Built a full-stack tailoring and e-commerce platform with bespoke fittings, ready-to-wear shopping, real-time order tracking, and a 12+ module admin dashboard.",
     techStack: [
@@ -125,12 +139,14 @@ export const projects: Project[] = [
         expectedPath: "/images/projects/gabby-newluk-live-desktop.jpg",
         alt: "Captured desktop view of the live Gabby Newluk storefront",
         caption: "Live website capture: desktop storefront",
+        kind: "capture",
       },
       {
         src: "/images/projects/gabby-newluk-live-mobile.jpg",
         expectedPath: "/images/projects/gabby-newluk-live-mobile.jpg",
         alt: "Captured mobile view of the live Gabby Newluk storefront",
         caption: "Live website capture: mobile storefront",
+        kind: "capture",
       },
       {
         src: null,
@@ -197,7 +213,20 @@ export const projects: Project[] = [
         },
       ],
     },
-    keyDecisions: [],
+    keyDecisions: [
+      {
+        decision:
+          "Use decimal.js for currency calculations and Redis-backed idempotency for duplicate-transfer protection.",
+        tradeOff:
+          "Money values need explicit decimal handling, and request retries depend on preserving idempotency keys.",
+      },
+      {
+        decision:
+          "Verify payment webhook signatures and process confirmations through a queued retry flow.",
+        tradeOff:
+          "Signature checks and queued retries add processing steps and can delay final confirmation.",
+      },
+    ],
     challenges:
       "Preventing duplicate transactions, double spending, and lost payment provider confirmations. Solved with a Redis-backed idempotency layer, safe read-check-write database operations, and a webhook pipeline using signature verification and queued retries.",
     outcome:
@@ -211,6 +240,7 @@ export const projects: Project[] = [
         alt: "Illustrative cross-border transfer lifecycle concept",
         caption:
           "Concept artwork: remittance orchestration and webhook retry flow",
+        kind: "concept",
       },
       {
         src: null,
@@ -232,7 +262,14 @@ export const projects: Project[] = [
     role: "Freelance Mobile App Developer (React Native) — built the cross-platform app from scratch, implemented theming and animations, optimized rendering performance, and integrated backend REST APIs.",
     architecture:
       "React Native and Expo client featuring a custom light and dark mode theme across 30+ screens, React Native Reanimated and Expo Haptics for responsive contribution actions, and backend REST API integration for secure login, real-time balances, and transaction history.",
-    keyDecisions: [],
+    keyDecisions: [
+      {
+        decision:
+          "Replace heavy visual effects with lighter native-friendly alternatives for lower-end devices.",
+        tradeOff:
+          "The interface uses fewer demanding visual effects in exchange for smoother performance on constrained devices.",
+      },
+    ],
     challenges:
       "Heavy visual effects caused lag on lower-end devices. Automation scripts replaced those effects with lighter native-friendly alternatives; React Native Reanimated and Expo Haptics were also used for animations and feedback.",
     outcome:
@@ -252,12 +289,14 @@ export const projects: Project[] = [
         expectedPath: "/images/projects/pledgepay-light-dark.webp",
         alt: "Illustrative mobile savings app concept in light and dark themes",
         caption: "Concept artwork: personal and group savings app themes",
+        kind: "concept",
       },
       {
         src: "/images/projects/pledgepay-contributions.webp",
         expectedPath: "/images/projects/pledgepay-contributions.webp",
         alt: "Illustrative group savings contribution concept for mobile",
         caption: "Concept artwork: group contributions and balance history",
+        kind: "concept",
       },
       {
         src: null,
@@ -315,12 +354,14 @@ export const projects: Project[] = [
         expectedPath: "/images/projects/ministry-missions-live-desktop.jpg",
         alt: "Captured desktop view of the High Commission of Ghana in London website",
         caption: "Live website capture: desktop mission website",
+        kind: "capture",
       },
       {
         src: "/images/projects/ministry-missions-live-mobile.jpg",
         expectedPath: "/images/projects/ministry-missions-live-mobile.jpg",
         alt: "Captured mobile view of the High Commission of Ghana in London website",
         caption: "Live website capture: mobile mission website",
+        kind: "capture",
       },
       {
         src: null,
@@ -353,6 +394,7 @@ export const projects: Project[] = [
         expectedPath: "/images/projects/fraud-detection-neo4j-graph.webp",
         alt: "Illustrative graph of mobile money accounts and transaction connections",
         caption: "Concept artwork: account and transaction relationship graph",
+        kind: "concept",
       },
       {
         src: null,

@@ -68,6 +68,21 @@
   :root {
     --space-section: 3.25rem;
   }
+
+  .surface-grid {
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--border) 34%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--border) 34%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 4rem 4rem;
+  }
 }
 
 @theme inline {
@@ -151,10 +166,6 @@ body {
 .header-inner > * {
   flex-shrink: 0;
   white-space: nowrap;
-}
-
-.site-header.is-measuring * {
-  transition: none !important;
 }
 
 .site-header .menu-button {

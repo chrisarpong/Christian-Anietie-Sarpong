@@ -65,6 +65,13 @@ export function Button(props: ButtonProps) {
       AnchorButtonProps,
       keyof SharedButtonProps
     >;
+    if (href.startsWith("mailto:")) {
+      return (
+        <a href={href} className={combined} {...anchorRest}>
+          {children}
+        </a>
+      );
+    }
     if (external || href.startsWith("http")) {
       return (
         <a
