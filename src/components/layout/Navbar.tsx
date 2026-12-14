@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef } from "react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -96,7 +95,7 @@ export function Navbar() {
   return (
     <header
       ref={headerRef}
-      className="site-header sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/80"
+      className="site-header sticky top-0 z-40 border-b border-border bg-background"
     >
       <div className="header-inner mx-auto flex max-w-[var(--container-max)] items-center justify-between gap-6 px-[var(--space-gutter)] py-3">
         <Link
@@ -104,13 +103,7 @@ export function Navbar() {
           aria-label={profile.name}
           className="inline-flex min-h-10 items-center gap-3 font-display text-base font-bold tracking-tight text-foreground transition-colors hover:text-accent-text"
         >
-          <Image
-            src={profile.portrait}
-            alt=""
-            width={40}
-            height={40}
-            className="size-9 rounded-full border border-accent object-cover object-center"
-          />
+          <span className="sm:hidden">CS</span>
           <span className="hidden max-w-[12rem] truncate sm:inline">
             {profile.name}
           </span>
@@ -154,7 +147,7 @@ export function Navbar() {
           <Link
             href={profile.cvUrl ?? "/contact"}
             aria-label={siteConfig.headerCtaLabel}
-            className="inline-flex min-h-10 items-center justify-center rounded-[var(--radius-pill)] border border-accent bg-accent px-4 py-2 text-sm font-semibold text-[#17120a] shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-10 items-center justify-center rounded-[var(--radius-pill)] border border-accent bg-accent px-4 py-2 text-sm font-semibold text-accent-ink shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <span className="hidden sm:inline">
               {siteConfig.headerCtaLabel}

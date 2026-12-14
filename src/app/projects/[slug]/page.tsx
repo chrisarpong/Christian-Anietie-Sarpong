@@ -1,10 +1,8 @@
-import Image from "next/image";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArchitectureDiagram } from "@/components/projects/ArchitectureDiagram";
-import { ProjectDeviceShowcase } from "@/components/projects/ProjectDeviceShowcase";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -84,26 +82,12 @@ async function ProjectDetailContent({
     siteConfig.projectsPage;
   const previousProject = projects[projectIndex - 1];
   const nextProject = projects[projectIndex + 1];
-  const coverImage = project.images.find((image) => image.src !== null);
 
   return (
     <Container as="article" className="space-y-12 py-[var(--space-section)]">
       <Button href="/projects" variant="ghost" size="sm">
         <span aria-hidden="true">←</span> {backToProjectsLabel}
       </Button>
-
-      {coverImage?.src && !project.deviceShowcase ? (
-        <div className="relative aspect-[16/7] overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface">
-          <Image
-            alt={coverImage.alt}
-            className="object-cover"
-            fill
-            preload
-            sizes="(max-width: 1024px) 100vw, 1200px"
-            src={coverImage.src}
-          />
-        </div>
-      ) : null}
 
       <header className="relative isolate overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface px-6 py-10 sm:px-10 sm:py-14">
         <div
@@ -171,10 +155,6 @@ async function ProjectDetailContent({
           </div>
         </div>
       </header>
-
-      {project.deviceShowcase ? (
-        <ProjectDeviceShowcase project={project} />
-      ) : null}
 
       <section aria-labelledby="project-problem-heading">
         <Card>
@@ -302,25 +282,35 @@ async function ProjectDetailContent({
         </section>
       </div>
 
-      <section aria-labelledby="project-gallery-heading" className="space-y-5">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-text">
-              {sections.images}
-            </p>
-            <h2
-              className="mt-2 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
-              id="project-gallery-heading"
-            >
-              {project.title}
-            </h2>
+      {project.images.length > 0 || (project.illustrations?.length ?? 0) > 0 ? (
+        <section
+          aria-labelledby="project-gallery-heading"
+          className="space-y-5"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-text">
+                {sections.images}
+              </p>
+              <h2
+                className="mt-2 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
+                id="project-gallery-heading"
+              >
+                {project.title}
+              </h2>
+            </div>
+            {project.images.length > 0 ? (
+              <p className="text-sm text-muted">
+                {siteConfig.projectsPage.galleryHint}
+              </p>
+            ) : null}
           </div>
-          <p className="text-sm text-muted">
-            {siteConfig.projectsPage.galleryHint}
-          </p>
-        </div>
-        <ProjectGallery images={project.images} />
-      </section>
+          <ProjectGallery
+            images={project.images}
+            illustrations={project.illustrations}
+          />
+        </section>
+      ) : null}
 
       <nav
         aria-label={`${prevProjectLabel} / ${nextProjectLabel}`}

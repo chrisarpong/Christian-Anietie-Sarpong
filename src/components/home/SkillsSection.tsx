@@ -1,58 +1,33 @@
-import { Reveal } from "@/components/motion/Reveal";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteConfig } from "@/data/site";
-import { aiAssistedDevelopment, skillGroups } from "@/data/skills";
+import { skillGroups } from "@/data/skills";
 
 export function SkillsSection() {
   return (
-    <section className="py-[var(--space-section)]">
-      <Container className="space-y-10">
+    <section className="border-y border-border py-[var(--space-section)]">
+      <Container className="space-y-8">
         <SectionHeading
-          eyebrow={siteConfig.home.skillsEyebrow}
-          title={siteConfig.home.skillsTitle}
-          description={siteConfig.home.skillsDescription}
+          eyebrow={siteConfig.aboutPage.skillsEyebrow}
+          title={siteConfig.aboutPage.skillsTitle}
+          description={siteConfig.aboutPage.skillsDescription}
         />
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {skillGroups.map((group, index) => (
-            <Reveal key={group.category} delay={index * 0.04}>
-              <Card className="h-full">
-                <CardHeader>
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-accent-text">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <CardTitle>{group.category}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-1.5 text-sm text-muted">
-                    {group.items.map((skill) => (
-                      <li key={skill} className="flex items-start gap-2">
-                        <span
-                          aria-hidden="true"
-                          className="mt-2 size-1.5 shrink-0 rounded-full bg-accent/80"
-                        />
-                        <span>{skill}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </Reveal>
+        <dl className="grid gap-x-10 md:grid-cols-2">
+          {skillGroups.map((group) => (
+            <div
+              key={group.category}
+              className="grid gap-2 border-t border-border py-4 sm:grid-cols-[10rem_1fr] sm:gap-5"
+            >
+              <dt className="font-semibold text-foreground">
+                {group.category}
+              </dt>
+              <dd className="text-sm leading-relaxed text-muted">
+                {group.items.join(" · ")}
+              </dd>
+            </div>
           ))}
-        </div>
-
-        <Reveal>
-          <div className="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-border bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
-            <span className="font-mono text-xs uppercase tracking-[0.12em] text-accent-text">
-              {siteConfig.home.aiWorkflowLabel}
-            </span>
-            <p className="text-sm text-muted [text-wrap:pretty]">
-              {aiAssistedDevelopment}
-            </p>
-          </div>
-        </Reveal>
+        </dl>
       </Container>
     </section>
   );

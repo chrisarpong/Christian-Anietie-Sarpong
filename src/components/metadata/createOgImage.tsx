@@ -14,10 +14,10 @@ export function createOgImage(title: string, description: string) {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "72px",
-        backgroundColor: "#0b0c0e",
-        color: "#f4f1ea",
+        backgroundColor: "#f6f4ef",
+        color: "#191c1a",
         fontFamily: "Arial, sans-serif",
-        border: "18px solid #191c22",
+        border: "18px solid #d5d3cc",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
@@ -29,15 +29,15 @@ export function createOgImage(title: string, description: string) {
             alignItems: "center",
             justifyContent: "center",
             borderRadius: 14,
-            backgroundColor: "#e2a83b",
-            color: "#110e07",
+            backgroundColor: "#191c1a",
+            color: "#fffefa",
             fontSize: 20,
             fontWeight: 700,
           }}
         >
           {profile.initials}
         </div>
-        <div style={{ color: "#e2a83b", fontSize: 23, letterSpacing: 2 }}>
+        <div style={{ color: "#191c1a", fontSize: 23, letterSpacing: 2 }}>
           {profile.name}
         </div>
       </div>
@@ -56,7 +56,7 @@ export function createOgImage(title: string, description: string) {
         <div
           style={{
             maxWidth: 940,
-            color: "#a1a6b0",
+            color: "#555a56",
             fontSize: 29,
             lineHeight: 1.35,
           }}
@@ -64,7 +64,7 @@ export function createOgImage(title: string, description: string) {
           {description}
         </div>
       </div>
-      <div style={{ color: "#e2a83b", fontSize: 20, letterSpacing: 3 }}>
+      <div style={{ color: "#191c1a", fontSize: 20, letterSpacing: 3 }}>
         {profile.title.toUpperCase()}
       </div>
     </div>,

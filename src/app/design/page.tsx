@@ -15,11 +15,14 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { designSystemContent } from "@/data/designSystem";
 import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = createPageMetadata({
-  title: designSystemContent.title,
-  description: designSystemContent.description,
-  path: "/design",
-});
+export const metadata = {
+  ...createPageMetadata({
+    title: designSystemContent.title,
+    description: designSystemContent.description,
+    path: "/design",
+  }),
+  robots: { index: false, follow: false },
+};
 
 export default function DesignPage() {
   const { palette, typography, tokens, components } =
