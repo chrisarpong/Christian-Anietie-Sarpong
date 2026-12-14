@@ -22,13 +22,6 @@ export const confidentialVisualLabel =
 
 export const confidentialVisualAlt = confidentialVisualLabel;
 
-export interface ProjectDeviceShowcase {
-  desktopImage: string;
-  desktopAlt: string;
-  mobileImage: string;
-  mobileAlt: string;
-}
-
 export interface ProjectDiagram {
   title: string;
   steps: Array<{
@@ -59,7 +52,6 @@ export interface Project {
   links: ProjectLink[];
   images: ProjectImage[];
   illustrations?: ProjectIllustrationData[];
-  deviceShowcase?: ProjectDeviceShowcase;
 }
 
 export const projectCategories: ProjectCategory[] = [
@@ -69,7 +61,15 @@ export const projectCategories: ProjectCategory[] = [
   "Backend",
 ];
 
-export const projects: Project[] = [
+const projectDisplayOrder = [
+  "ministry-embassy-websites",
+  "gabby-newluk",
+  "factopay",
+  "pledgepay",
+  "mobile-money-fraud-detection",
+];
+
+const projectData: Project[] = [
   {
     slug: "gabby-newluk",
     title: "Gabby Newluk — Custom-Fit Tailoring & E-Commerce Platform",
@@ -121,14 +121,6 @@ export const projects: Project[] = [
         href: "https://gabby-clothings.vercel.app/",
       },
     ],
-    deviceShowcase: {
-      desktopImage: "/images/projects/gabby-newluk-live-desktop.jpg",
-      desktopAlt:
-        "Captured desktop view of the live Gabby Newluk fashion storefront",
-      mobileImage: "/images/projects/gabby-newluk-live-mobile.jpg",
-      mobileAlt:
-        "Captured mobile view of the live Gabby Newluk fashion storefront",
-    },
     images: [
       {
         src: "/images/projects/gabby-newluk-live-desktop.jpg",
@@ -253,14 +245,6 @@ export const projects: Project[] = [
         href: "https://london.mfa.gov.gh/",
       },
     ],
-    deviceShowcase: {
-      desktopImage: "/images/projects/ministry-missions-live-desktop.jpg",
-      desktopAlt:
-        "Captured desktop view of the High Commission of Ghana in London website",
-      mobileImage: "/images/projects/ministry-missions-live-mobile.jpg",
-      mobileAlt:
-        "Captured mobile view of the High Commission of Ghana in London website",
-    },
     images: [
       {
         src: "/images/projects/ministry-missions-live-desktop.jpg",
@@ -295,3 +279,8 @@ export const projects: Project[] = [
     images: [],
   },
 ];
+
+export const projects: Project[] = [...projectData].sort(
+  (a, b) =>
+    projectDisplayOrder.indexOf(a.slug) - projectDisplayOrder.indexOf(b.slug)
+);

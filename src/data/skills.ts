@@ -81,6 +81,3 @@ export const skillGroups: SkillGroup[] = [
     items: ["Git", "GitHub", "Figma"],
   },
 ];
-
-export const aiAssistedDevelopment =
-  "Uses Claude, Gemini Code Assist, ChatGPT, and Codex daily to accelerate coding, debugging, and project delivery.";

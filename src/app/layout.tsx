@@ -35,7 +35,7 @@ const themeInitScript = `
 (function(){
   try {
     var t = localStorage.getItem("cas-theme");
-    var resolved = (t === "light" || t === "dark") ? t : "dark";
+    var resolved = (t === "light" || t === "dark") ? t : "light";
     document.documentElement.dataset.theme = resolved;
     var m = document.querySelector('meta[name="color-scheme"]');
     if (m) m.setAttribute("content", resolved);
@@ -74,7 +74,7 @@ export default function RootLayout({
       className={`${bricolage.variable} ${jakarta.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <head>
-        <meta name="color-scheme" content="dark" />
+        <meta name="color-scheme" content="light" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">

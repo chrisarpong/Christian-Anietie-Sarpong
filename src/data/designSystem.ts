@@ -96,70 +96,70 @@ export interface DesignSystemContent {
 }
 
 export const designSystemContent: DesignSystemContent = {
-  eyebrow: "Design System · 00",
-  title: "Obsidian & Ghanaian Gold",
+  eyebrow: "Design reference",
+  title: "Ink, paper, and project evidence",
   description:
-    "A dark-first visual system pairing charcoal surfaces and a gold accent with a geometric-expressive type hierarchy.",
+    "A neutral interface lets real project captures bring color, while clear type and simple rules keep the work easy to scan.",
   sections: {
     palette: {
-      eyebrow: "01 / Color Palette",
-      title: "Surface Hierarchy & Accent",
+      eyebrow: "01 / Color",
+      title: "A neutral base",
       description:
-        "Warm alabaster ink over deep charcoal surfaces with thin structural borders. Warm gold highlights actions, active states, and index details.",
+        "Paper, ink, and restrained borders keep attention on the projects themselves.",
       swatches: [
         {
           name: "Canvas",
           token: "--bg",
-          darkValue: "#0B0C0E",
-          lightValue: "#FBF9F4",
+          darkValue: "#111312",
+          lightValue: "#F6F4EF",
           usage: "Primary page background",
           swatchClass: "bg-background border border-border-strong",
         },
         {
           name: "Surface",
           token: "--surface",
-          darkValue: "#121418",
-          lightValue: "#F2EDE2",
+          darkValue: "#1B1E1C",
+          lightValue: "#EDEBE5",
           usage: "Cards, panels, popover menus",
           swatchClass: "bg-surface border border-border-strong",
         },
         {
           name: "Elevated",
           token: "--surface-elevated",
-          darkValue: "#191C22",
-          lightValue: "#FFFFFF",
+          darkValue: "#252927",
+          lightValue: "#FFFEFA",
           usage: "Interactive hover & nested layers",
           swatchClass: "bg-surface-elevated border border-border-strong",
         },
         {
           name: "Ink Primary",
           token: "--fg",
-          darkValue: "#F4F1EA",
-          lightValue: "#141619",
+          darkValue: "#F4F3EE",
+          lightValue: "#191C1A",
           usage: "Headings and body copy",
           swatchClass: "bg-foreground",
         },
         {
           name: "Ink Muted",
           token: "--fg-muted",
-          darkValue: "#A1A6B0",
-          lightValue: "#525761",
+          darkValue: "#B7BBB6",
+          lightValue: "#555A56",
           usage: "Secondary copy & metadata",
           swatchClass: "bg-muted",
         },
         {
-          name: "Ghanaian Gold",
+          name: "Primary action",
           token: "--accent",
-          darkValue: "#E2A83B",
-          lightValue: "#D99B26",
-          usage: "Primary CTA & active highlights (used sparingly)",
+          darkValue: "#F4F3EE",
+          lightValue: "#191C1A",
+          usage: "Primary actions and focus accents",
           swatchClass: "bg-accent",
         },
       ],
     },
     typography: {
       eyebrow: "02 / Typography",
-      title: "Display, Sans & Mono Pairing",
+      title: "Display, sans, and mono",
       description: "Self-hosted variable fonts loaded with next/font/local.",
       specimens: [
         {
@@ -249,7 +249,7 @@ export const designSystemContent: DesignSystemContent = {
       badgesLabel: "Badge Variants",
       badgeLabels: {
         neutral: "Neutral Tag",
-        accent: "Ghanaian Gold Accent",
+        accent: "Primary Action",
         outline: "Outline Tag",
       },
       cardsLabel: "Card Surfaces",
@@ -267,7 +267,7 @@ export const designSystemContent: DesignSystemContent = {
       },
       themeAndLayoutLabel: "ThemeToggle & Container",
       themeToggleCaption:
-        "Switches between the dark-first default and warm ivory light mode while persisting preference and updating meta[name=color-scheme].",
+        "Switches between light and dark monochrome palettes while persisting preference.",
       containerCaption:
         "Container enforces responsive inline gutters (--space-gutter) and max-width constraints across narrow, default, and wide widths.",
       revealLabel: "Reveal (Scroll Animation)",

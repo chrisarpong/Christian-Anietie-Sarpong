@@ -49,19 +49,13 @@ export interface ThemeToggleProps {
   className?: string;
 }
 
-const getServerTheme = (): Theme => "dark";
+const getServerTheme = (): Theme => "light";
 
 export function ThemeToggle({
   showLabel = false,
   className = "",
 }: ThemeToggleProps) {
   const theme = useSyncExternalStore(subscribe, getClientTheme, getServerTheme);
-  const mounted = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false
-  );
-
   useEffect(() => {
     applyTheme(theme);
   }, [theme]);
@@ -77,7 +71,7 @@ export function ThemeToggle({
     window.dispatchEvent(new Event(THEME_EVENT));
   };
 
-  const isLight = mounted && theme === "light";
+  const isLight = theme === "light";
   const actionLabel = isLight
     ? siteConfig.themeToggleLabels.toDark
     : siteConfig.themeToggleLabels.toLight;

@@ -32,8 +32,10 @@ export interface SiteConfig {
   footerNavLabel: string;
   home: {
     heroCtaPrimary: string;
-    heroCtaSecondary: string;
-    heroStatusLabel: string;
+    heroContactLabel: string;
+    heroHeadline: string;
+    heroProofEyebrow: string;
+    heroProofCta: string;
     featuredProjectsEyebrow: string;
     featuredProjectsTitle: string;
     featuredProjectsDescription: string;
@@ -42,10 +44,6 @@ export interface SiteConfig {
     experienceEyebrow: string;
     experienceTitle: string;
     experienceDescription: string;
-    skillsEyebrow: string;
-    skillsTitle: string;
-    skillsDescription: string;
-    aiWorkflowLabel: string;
   };
   projectsPage: {
     eyebrow: string;
@@ -65,10 +63,6 @@ export interface SiteConfig {
     prevImageLabel: string;
     nextImageLabel: string;
     lightboxLabel: string;
-    deviceShowcaseTitle: string;
-    desktopScreenLabel: string;
-    mobilePreviewLabel: string;
-    liveCaptureLabel: string;
     liveCaptureBadge: string;
     sections: {
       summary: string;
@@ -86,14 +80,14 @@ export interface SiteConfig {
     };
   };
   aboutPage: {
-    storyEyebrow: string;
-    storyTitle: string;
+    skillsEyebrow: string;
+    skillsTitle: string;
+    skillsDescription: string;
     educationEyebrow: string;
     educationTitle: string;
     certificationsEyebrow: string;
     certificationsTitle: string;
     ctaLabel: string;
-    chapterDetailsLabel: string;
   };
   contactPage: {
     eyebrow: string;
@@ -146,7 +140,7 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   siteName: profile.name,
-  siteDescription: `${profile.title} based in ${profile.location}.`,
+  siteDescription: profile.valueProposition,
   skipToContentLabel: "Skip to main content",
   primaryNavLabel: "Primary",
   mobileMenuLabel: "Menu",
@@ -169,29 +163,26 @@ export const siteConfig: SiteConfig = {
   footerNavLabel: "Footer",
   home: {
     heroCtaPrimary: "View Projects",
-    heroCtaSecondary: "Download CV",
-    heroStatusLabel: "Accra, Ghana · Full-Stack & IT Systems",
-    featuredProjectsEyebrow: "01 / Selected Work",
-    featuredProjectsTitle: "Featured Projects",
+    heroContactLabel: "Get in touch",
+    heroHeadline: "I build digital products and the systems behind them.",
+    heroProofEyebrow: "Work for Ghana’s Ministry of Foreign Affairs",
+    heroProofCta: "See the project",
+    featuredProjectsEyebrow: "Selected work",
+    featuredProjectsTitle: "Selected projects",
     featuredProjectsDescription:
-      "Selected work spanning fintech remittance, mobile savings, and bespoke e-commerce.",
+      "Public service delivery, commerce, fintech, and mobile work.",
     viewAllProjectsLabel: "View all projects",
     readCaseStudyLabel: "Read case study",
-    experienceEyebrow: "02 / Experience",
+    experienceEyebrow: "Experience",
     experienceTitle: "Career Timeline",
     experienceDescription:
       "Roles across national government infrastructure, contract engineering, freelance fintech, and product internships.",
-    skillsEyebrow: "03 / Capabilities",
-    skillsTitle: "Skills & Systems",
-    skillsDescription:
-      "Structured across frontend, backend, mobile, databases, cloud deployment, and hands-on IT support.",
-    aiWorkflowLabel: "AI-Assisted Workflow",
   },
   projectsPage: {
-    eyebrow: "Work Archive",
-    title: "Selected Projects & Systems",
+    eyebrow: "Selected work",
+    title: "Projects",
     description:
-      "Case studies covering full-stack web platforms, domain-driven financial backends, mobile apps, government sites, and graph-based fraud analysis.",
+      "A selection of public service, commerce, fintech, mobile, and data projects.",
     filterAllLabel: "All",
     filterGroupLabel: "Filter projects by domain",
     emptyFilterMessage: "No projects match the selected filter.",
@@ -206,35 +197,32 @@ export const siteConfig: SiteConfig = {
     prevImageLabel: "Previous",
     nextImageLabel: "Next",
     lightboxLabel: "Project screenshot viewer",
-    deviceShowcaseTitle: "Website shown on devices",
-    desktopScreenLabel: "Desktop browser",
-    mobilePreviewLabel: "Mobile preview",
-    liveCaptureLabel: "Saved website capture · select to open live site",
     liveCaptureBadge: "Live capture",
     sections: {
-      summary: "Summary",
-      problem: "Problem",
-      role: "My Role",
-      architecture: "Architecture Overview",
-      diagram: "System Diagram",
+      summary: "Overview",
+      problem: "Context",
+      role: "My contribution",
+      architecture: "How it works",
+      diagram: "System flow",
       keyDecisions: "Key Decisions & Trade-Offs",
       tradeOffLabel: "Trade-off",
       challenges: "Challenges & Solutions",
       outcome: "Outcome",
       techStack: "Tech Stack",
-      links: "Live & Repository Links",
+      links: "Project links",
       images: "Project Visuals",
     },
   },
   aboutPage: {
-    storyEyebrow: "Background",
-    storyTitle: "Career Journey",
+    skillsEyebrow: "Technical range",
+    skillsTitle: "What I work with",
+    skillsDescription:
+      "A broad toolkit across software engineering, cloud delivery, and hands-on IT support.",
     educationEyebrow: "Education",
     educationTitle: "Academic Foundation",
     certificationsEyebrow: "Certifications & Training",
     certificationsTitle: "Verified Programs",
     ctaLabel: "Get in touch",
-    chapterDetailsLabel: "More context",
   },
   contactPage: {
     eyebrow: "Contact",

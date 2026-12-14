@@ -1,7 +1,9 @@
 import { Reveal } from "@/components/motion/Reveal";
+import { ExperienceTimelineSection } from "@/components/home/ExperienceTimelineSection";
+import { SkillsSection } from "@/components/home/SkillsSection";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
+import { Card, CardContent } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { profile } from "@/data/profile";
@@ -42,50 +44,8 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="py-[var(--space-section)]">
-        <Container className="space-y-10">
-          <SectionHeading
-            eyebrow={siteConfig.aboutPage.storyEyebrow}
-            title={siteConfig.aboutPage.storyTitle}
-          />
-          <div className="grid gap-6 lg:grid-cols-3">
-            {aboutStory.chapters.map((chapter, index) => (
-              <Reveal key={chapter.index} delay={index * 0.06}>
-                <Card className="h-full">
-                  <CardHeader>
-                    <span className="font-mono text-xs text-accent-text">
-                      {chapter.index}
-                    </span>
-                    <CardTitle>{chapter.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4 text-sm leading-relaxed text-muted [text-wrap:pretty]">
-                    <p className="font-medium text-foreground">
-                      {chapter.summary}
-                    </p>
-                    <ul className="space-y-2.5">
-                      {chapter.highlights.map((highlight) => (
-                        <li key={highlight} className="flex gap-2.5">
-                          <span
-                            aria-hidden="true"
-                            className="mt-[0.6rem] size-1.5 shrink-0 rounded-full bg-accent"
-                          />
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <details className="group border-t border-border pt-3">
-                      <summary className="min-h-10 cursor-pointer font-medium text-accent-text marker:text-accent">
-                        {siteConfig.aboutPage.chapterDetailsLabel}
-                      </summary>
-                      <p className="pt-2">{chapter.body}</p>
-                    </details>
-                  </CardContent>
-                </Card>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <ExperienceTimelineSection />
+      <SkillsSection />
 
       <section className="py-[var(--space-section)]">
         <Container className="grid gap-8 lg:grid-cols-2">

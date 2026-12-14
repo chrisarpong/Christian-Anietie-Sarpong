@@ -27,7 +27,6 @@ export interface EducationItem {
 export interface ProfileData {
   name: string;
   initials: string;
-  portrait: string;
   title: string;
   valueProposition: string;
   location: string;
@@ -51,10 +50,9 @@ export interface ProfileData {
 export const profile: ProfileData = {
   name: "Christian Anietie Sarpong",
   initials: "CAS",
-  portrait: "/images/profile/portrait.jpg",
-  title: "Software Engineer & IT Professional",
+  title: "Software Engineer",
   valueProposition:
-    "Building full-stack web platforms, fintech backends, and reliable IT systems in Accra.",
+    "My work spans web and mobile products, fintech backends, and IT systems, with a practical approach shaped by building and supporting real services.",
   location: "Accra, Ghana",
   email: "christiananietie10@gmail.com",
   cvUrl: "/cv",
@@ -81,21 +79,21 @@ export const profile: ProfileData = {
         "Designed, built, and deployed for Ghana's Ministry of Foreign Affairs.",
     },
     {
-      value: "3 Years",
-      label: "Engineering & IT Support",
+      value: "30+",
+      label: "Mobile App Screens",
       detail:
-        "Spanning full-stack web, mobile apps, servers, and Active Directory.",
+        "Delivered for a cross-platform savings app built with React Native and Expo.",
     },
     {
-      value: "3 Projects",
-      label: "Fintech, Mobile & Commerce",
+      value: "20+",
+      label: "Backend Collections",
       detail:
-        "FactoPay remittance, PledgePay mobile savings, and Gabby Newluk.",
+        "Supporting commerce, appointments, inventory, and financial workflows.",
     },
   ],
   aboutStory: {
     eyebrow: "About",
-    title: "From IT Support to Full-Stack & Mobile Engineering",
+    title: "Software engineering, grounded in real operations",
     lead: "My engineering approach comes from working directly across the full stack of real operations—diagnosing hardware and servers, supporting users, and architecting web and mobile applications.",
     chapters: [
       {
